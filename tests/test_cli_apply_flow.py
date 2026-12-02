@@ -43,6 +43,7 @@ def test_list_sorts_by_pay_and_min_pay_uses_tc_floor(run):
     invoke, *_ = run
     out = invoke("postings", "list", "--sort", "pay").output
     assert out.index("High pay") < out.index("Low pay")
+    assert "#2 " in out  # the id /apply <id> needs
     out = invoke("postings", "list", "--sort", "pay", "--min-pay", "0").output
     assert "High pay" in out and "Low pay" not in out
 

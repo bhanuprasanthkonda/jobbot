@@ -275,12 +275,12 @@ def postings_list(
 
         writer = csv.writer(sys.stdout)
         writer.writerow(
-            ["fit", "pay", "company", "title", "location", "remote", "salary_min", "salary_max",
+            ["id", "fit", "pay", "company", "title", "location", "remote", "salary_min", "salary_max",
              "near_home", "source", "status", "reason", "url"]
         )  # fmt: skip
         for r in rows:
             writer.writerow(
-                [r["fit"], pay[r["id"]], r["company"], r["title"], r["location"], r["remote"],
+                [r["id"], r["fit"], pay[r["id"]], r["company"], r["title"], r["location"], r["remote"],
                  r["salary_min"], r["salary_max"], r["near_home"], r["source"], r["status"], r["reason"],
                  r["url"] or r["apply_url"] or ""]
             )  # fmt: skip
@@ -294,7 +294,8 @@ def postings_list(
         fit = f"{r['fit']:>3}" if r["fit"] is not None else "  -"
         tc = f"${pay[r['id']] // 1000}k" if pay[r["id"]] else "-"
         typer.echo(
-            f"{fit} | {tc:>6} | {(r['company'] or '')[:24]:24} | {(r['title'] or '')[:38]:38} | "
+            f"#{r['id']:<5} {fit} | {tc:>6} | {(r['company'] or '')[:24]:24} | "
+            f"{(r['title'] or '')[:38]:38} | "
             f"{(r['location'] or '-')[:20]:20} | {remote:12} | {salary:15} | {near} | "
             f"{r['url'] or r['apply_url'] or ''}"
         )

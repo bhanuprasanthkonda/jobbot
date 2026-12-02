@@ -440,7 +440,7 @@ def init_profile(name: str, vault: Path, profiles_dir: Path = PROFILES_DIR) -> P
         vault / "Templates" / "Profile.md": "profile.md",
         vault / "Templates" / "Screening answers.md": "screening_answers.md",
         vault / "Templates" / "Base resume.md": "base_resume.md",
-        CONFIG_DIR / "criteria.yaml": "criteria.yaml",
+        PROFILES_DIR / "example" / "criteria.yaml": "criteria.yaml",  # the software example
         CONFIG_DIR / "models.yaml": "models.yaml",
         REPO / ".env.example": ".env",
     }

@@ -89,3 +89,18 @@ def test_live_settings_reloads_when_a_vault_file_changes(tmp_path):
     os.utime(f, ns=(1, 1))  # force a different mtime even on a coarse filesystem
     assert live.current().score_threshold == 80
     assert live.current().vault_path == tmp_path
+
+
+def test_profile_init_copies_the_example_criteria_and_local_models(tmp_path):
+    from jobbot.config import CONFIG_DIR, REPO, init_profile
+
+    d = init_profile("alex", REPO / "vault", tmp_path)
+    assert (d / "criteria.yaml").read_text() == (PROFILES_DIR / "example" / "criteria.yaml").read_text()
+    assert (d / "models.yaml").read_text() == (CONFIG_DIR / "models.yaml").read_text()  # local_only
+    assert {p.name for p in d.iterdir()} >= {
+        "profile.md",
+        "screening_answers.md",
+        "base_resume.md",
+        ".env",
+        "data",
+    }

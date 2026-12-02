@@ -5,10 +5,20 @@ description: Prepare and apply to one jobbot posting - tailor the resume within 
 
 # /apply <posting id>: prepare, fill, stop for the human, record
 
-The bot **never submits without an explicit human approval** (repo `CLAUDE.md` hard rule 1).
-This skill gets everything ready and hands the final click to the user. Never click Submit
-yourself, never run `jobbot apply <id> --confirm` unless the user says so in chat for that
-posting, and never approve on the user's behalf.
+Follow [docs/RULES.md](../../../docs/RULES.md), especially rules 1 (approval), 2 (no
+fabrication), 3 (company sites only), 4 (proof of submission) and 7 (email drafts only).
+This skill gets everything ready and hands the final clicks to the user. Never click
+*Apply with bot*, *Confirm submit* or a site's Submit yourself, never run
+`jobbot apply <id> --confirm` unless the user says so in chat for that posting, and never
+approve on the user's behalf.
+
+**Reads:** the posting (`jobbot postings show`), `profiles/<name>/base_resume.md`,
+`profile.md`, `screening_answers.md`, `resume.pdf`.
+**Writes:** `profiles/<name>/data/tailored/<id>-<date>_<label>.md` (only if tailoring; the user
+exports the PDF next to it), `data/receipts/<id>/dry_run.png` (dry run), the application record
+(`application_records` + a copy in `data/resumes/`, via the bot or `jobbot record`), and
+`data/drafts/<id>-<to>.eml` only if the user asks for a recruiter email. It never edits
+`base_resume.md`, `profile.md` or settings.
 
 Argument: a posting id from `/search` or the dashboard. Optional `--profile <name>`.
 
