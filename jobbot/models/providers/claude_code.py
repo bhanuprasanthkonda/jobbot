@@ -45,11 +45,13 @@ class ClaudeCodeProvider:
                 "--tools",
                 "",  # no file/bash tools: this is a pure completion
                 "--strict-mcp-config",  # ignore my MCP servers
-                "--max-turns",
-                "1",
             ]
             if json_schema:
-                cmd += ["--json-schema", json.dumps(json_schema)]
+                # structured output arrives as a tool call that can take a second turn;
+                # with --max-turns 1 Sonnet fails with error_max_turns
+                cmd += ["--json-schema", json.dumps(json_schema), "--max-turns", "3"]
+            else:
+                cmd += ["--max-turns", "1"]
             try:
                 proc = subprocess.run(
                     cmd, input=user, capture_output=True, text=True, timeout=self.timeout, check=False
@@ -57,7 +59,12 @@ class ClaudeCodeProvider:
             except subprocess.TimeoutExpired as e:
                 raise ProviderError(f"claude -p timed out after {self.timeout}s") from e
         if proc.returncode != 0:
-            raise ProviderError(f"claude -p exit {proc.returncode}: {proc.stderr[:300]}")
+            try:  # the CLI reports most failures as JSON on stdout, stderr empty
+                out = json.loads(proc.stdout)
+                detail = f"{out.get('subtype')}: {str(out.get('result') or out.get('errors'))[:300]}"
+            except json.JSONDecodeError:
+                detail = (proc.stderr or proc.stdout)[:300]
+            raise ProviderError(f"claude -p exit {proc.returncode}: {detail}")
         try:
             out = json.loads(proc.stdout)
         except json.JSONDecodeError as e:
