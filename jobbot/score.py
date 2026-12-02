@@ -30,9 +30,8 @@ FIT_CAP_TWO_PLUS_MISSING = 69
 
 class PostingExtract(BaseModel):
     """Mirrors vault Prompts/Runtime/Requirements extractor.md's schema. Fields are plain
-    `str`, not `Literal`, on purpose: that prompt's enum values (planning/procurement/...)
-    predate the software profile and the vault prompt is off-limits to edit (CLAUDE.md) — a
-    strict Literal would turn every "other"/software-specific answer into a schema failure."""
+    `str`, not `Literal`, on purpose: function names come from each profile's buckets, and a
+    user's own vault may still use older enum values; a strict Literal would fail those."""
 
     function: str = "other"
     seniority: str = "ic"

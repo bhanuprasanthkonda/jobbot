@@ -1,5 +1,5 @@
 ---
-version: 1
+version: 2
 tier: [local, haiku]
 schema: PostingExtract
 ---
@@ -12,14 +12,14 @@ Extract structured facts from a job posting. JSON only. Do not add anything not 
 
 Schema:
 {
-  "function": "planning" | "procurement" | "logistics" | "other",
+  "function": short job-function name ("backend", "full_stack", "data", "planning", ...) or "other",
   "seniority": "ic" | "senior_ic" | "manager" | "senior_manager" | "director_plus",
   "salary_min": number|null, "salary_max": number|null,
   "remote": "remote" | "hybrid" | "onsite" | "unknown",
   "location_us": true|false|null,
   "must_have": [max 8 short requirement strings],
   "nice_to_have": [max 5],
-  "systems": [named tools/ERPs],
+  "systems": [languages, frameworks, platforms and tools named],
   "years_required": number|null,
   "clearance_required": true|false,
   "contract": true|false,
