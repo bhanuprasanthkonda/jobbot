@@ -35,8 +35,7 @@ class ClaudeCodeProvider:
             sysf.flush()
             cmd = [
                 self.binary,
-                "-p",
-                user,
+                "-p",  # prompt on stdin: a prompt starting with "---" would parse as an option
                 "--output-format",
                 "json",
                 "--model",
@@ -52,7 +51,9 @@ class ClaudeCodeProvider:
             if json_schema:
                 cmd += ["--json-schema", json.dumps(json_schema)]
             try:
-                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=self.timeout, check=False)
+                proc = subprocess.run(
+                    cmd, input=user, capture_output=True, text=True, timeout=self.timeout, check=False
+                )
             except subprocess.TimeoutExpired as e:
                 raise ProviderError(f"claude -p timed out after {self.timeout}s") from e
         if proc.returncode != 0:
