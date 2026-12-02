@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %} · Settings{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<table style="max-width:520px">
+  <tr><td>Profile</td><td>{{ profile_name }}</td></tr>
+  <tr><td>score_threshold</td><td>{{ score_threshold }}</td></tr>
+  <tr><td>Remote filter (criteria.yaml)</td><td>{{ remote_filter }}</td></tr>
+  <tr><td>Runtime prompts loaded</td><td>{{ prompt_count }} ({{ prompt_tasks|join(', ') }})</td></tr>
+  <tr><td>Vault</td><td class="muted">{{ vault_path }}</td></tr>
+  <tr><td>Config files (vault, re-read on change)</td><td class="muted small">{% for n, path in config_files.items() %}{{ path }}<br>{% endfor %}</td></tr>
+  <tr><td>Share (Tailscale)</td><td>{{ 'on' if share else 'off (127.0.0.1 only)' }}</td></tr>
+  <tr><td>Companies per run</td><td>{{ max_companies_per_run }} (round-robin over the resolved <code>companies</code> table)</td></tr>
+</table>
+<h2 id="bot-email-h">Bot email</h2>
+{% include "_bot_email.html" %}
+<p class="muted small">The address "Apply with bot" pre-fills, and the inbox the bot reads emailed security codes /
+  verification links from (only mail from Greenhouse/Lever/Ashby, only after the step started, nothing marked read).
+  Host/user/password are written to <code>profiles/{{ profile_name }}/.env</code> (gitignored) as
+  <code>IMAP_HOST</code>/<code>IMAP_USER</code>/<code>IMAP_PASSWORD</code>. For Gmail: turn on 2-Step Verification,
+  then create an app password.</p>
+<h2>Discovery sources</h2>
+{% include "_sources.html" %}
+<p class="muted small">Toggles write <code>config/settings.yaml</code> <code>sources:</code> (shared by every profile),
+  same as <code>jobbot sources enable|disable &lt;name&gt;</code>. LinkedIn/Indeed are off by design
+  (they don't allow crawling); a greyed toggle is pinned by this profile's <code>criteria.yaml</code>.</p>
+<h2 id="criteria-h">Search criteria</h2>
+{% include "_criteria.html" %}
+<p class="muted small">Everything in <code>profiles/{{ profile_name }}/criteria.yaml</code> — what to search for,
+  what to keep, what to reject — edited here instead of in the file; saved on submit and used by the next
+  <code>jobbot run</code>. Saving rewrites the whole file, so <b>hand-written comments in it are not preserved</b>
+  (the source toggles above keep owning its <code>sources:</code> block).</p>
+<h2 id="companies-h">Companies to watch</h2>
+<form hx-post="/p/{{ profile_name }}/settings/companies" hx-target="#companies" hx-swap="outerHTML" hx-indicator="#companies-wait" style="display:flex;flex-wrap:wrap;gap:.4rem;max-width:640px">
+  <input type="text" name="company" placeholder="company name, e.g. Stripe" required style="flex:2;min-width:12rem">
+  <input type="url" name="website" placeholder="website (optional, helps)" style="flex:2;min-width:12rem">
+  <button type="submit" class="btn-primary">Add &amp; find its jobs board</button>
+  <span id="companies-wait" class="htmx-indicator muted small">looking up its careers page…</span>
+</form>
+{% include "_companies.html" %}
+<p class="muted small">Same as <code>jobbot companies add &lt;name&gt; [--website …]</code> + <code>jobbot companies resolve</code>:
+  the name is written to <code>config/companies_manual.yaml</code> (shared), its ATS looked up now (a few requests),
+  and its postings are fetched first on the next run.</p>
+<p class="muted small">score_threshold is edited in <code>config/settings.yaml</code> (or the vault) and picked
+  up on the next request.</p>
+<form hx-post="/p/{{ profile_name }}/settings/reload-prompts" hx-target="#reload-result" hx-swap="innerHTML">
+  <button type="submit">Reload runtime prompts from vault</button>
+</form>
+<p id="reload-result" class="muted"></p>
+{% endblock %}

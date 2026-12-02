@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %} · Profile{% endblock %}
+{% block content %}
+<style>
+  .pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: .7rem 1.2rem; max-width: 1000px; }
+  .pf-grid label, .pf-block label { display: block; font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: .15rem; }
+  .pf-grid input, .pf-block textarea { width: 100%; box-sizing: border-box; }
+  .pf-block { max-width: 1000px; margin-top: .7rem; }
+  .pf-block textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-sm); }
+  .pf-sug input, .pf-sug textarea { background: var(--info-bg); border-color: var(--info-fg); }
+  .pf-sug .was { font-size: var(--fs-sm); color: var(--text-muted); overflow-wrap: anywhere; }
+  .pf-sec { margin: 1.4rem 0 .5rem; font-size: var(--fs-md); font-weight: 600; }
+  .pf-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .5rem 0 1rem; }
+  .pf-note { margin: .4rem 0; }
+  .pf-upload { max-width: 1000px; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+</style>
+<h1>Profile</h1>
+<p class="muted small">What the bot reads for every form field. Saving writes only the lines you changed in
+  <code>profiles/{{ profile_name }}/profile.md</code>. Nothing a model suggests is saved until you click Save.</p>
+
+<h2 id="upload-h">Resume PDF</h2>
+{% with c = upload %}{% include "_profile_upload.html" %}{% endwith %}
+
+<h2 id="values-h">Profile values</h2>
+{% with c = form %}{% include "_profile_form.html" %}{% endwith %}
+
+<h2 id="screening-h">Screening answers</h2>
+{% with c = screening %}{% include "_profile_file.html" %}{% endwith %}
+
+<h2 id="resume-h">Base resume</h2>
+{% with c = resume %}{% include "_profile_file.html" %}{% endwith %}
+{% endblock %}

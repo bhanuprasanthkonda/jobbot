@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "job_id": "abc123",
+      "job_title": "Procurement Manager",
+      "employer_name": "Acme Manufacturing",
+      "job_city": "Detroit",
+      "job_state": "MI",
+      "job_country": "US",
+      "job_is_remote": false,
+      "job_description": "Lead procurement for raw materials sourcing.",
+      "job_apply_link": "https://acme.example.com/careers/abc123",
+      "job_min_salary": 115000,
+      "job_max_salary": 140000,
+      "job_posted_at_datetime_utc": "2026-09-09T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# secrets
+.env
+# runtime data (DB, receipts, browser profile, PDFs)
+data/
+**/data/**/*.pdf
+# personal profiles stay local; only the example template is tracked
+profiles/*
+!profiles/example/
+profiles/example/data/
+profiles/example/.env
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.DS_Store
+# shared preferences live in <vault>/Config/ (config/defaults/ seeds them); never here
+config/sources.yaml
+config/companies_manual.yaml
+# graphify knowledge-graph output (derived; rebuild with /graphify)
+graphify-out/
+# the bundled vault ships prompts + templates; your edits/outputs inside it stay local
+vault/Config/
+vault/Jobs/
+# Claude Code: local settings and worktrees (the skills in .claude/skills/ are tracked)
+.claude/settings.local.json
+.claude/worktrees/

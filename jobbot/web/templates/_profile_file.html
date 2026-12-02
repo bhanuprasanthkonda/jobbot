@@ -1,0 +1,20 @@
+<div id="file-{{ c.key }}" class="pf-block">
+  {% if c.error %}<p class="error small" role="alert">{{ c.error }}</p>{% endif %}
+  {% if c.notice %}<p class="small" role="status"><span class="badge badge-success">Saved</span> {{ c.notice }}</p>{% endif %}
+  {% if c.proposed %}
+  <p class="small" role="status"><span class="badge badge-warning">Preview — not saved</span>
+    Restructured from <code>resume.pdf</code>; the file on disk is unchanged until you click Save. Read it against your resume: it may only rearrange, never add.</p>
+  {% for w in c.warnings %}<p class="small error" role="alert">Check: {{ w }}</p>{% endfor %}
+  {% endif %}
+  <form hx-post="/p/{{ c.profile_name }}/profile/file/{{ c.key }}" hx-target="#file-{{ c.key }}" hx-swap="outerHTML">
+    <label for="ta-{{ c.key }}">{{ c.title }} — <code>{{ c.fname }}</code>{% if c.proposed %} <span class="badge badge-info">from PDF</span>{% endif %}</label>
+    <textarea id="ta-{{ c.key }}" name="text" rows="16"{% if c.proposed %} style="background:var(--info-bg);border-color:var(--info-fg)"{% endif %}>{{ c.text }}</textarea>
+    <div class="pf-bar"><button type="submit" class="btn-primary">Save {{ c.fname }}</button></div>
+  </form>
+  {% if c.key == 'base_resume' %}
+  <form hx-post="/p/{{ c.profile_name }}/profile/resume/markdown" hx-target="#file-{{ c.key }}" hx-swap="outerHTML" hx-indicator="#md-wait">
+    <button type="submit"{% if not c.has_pdf %} disabled title="Upload a resume PDF first"{% endif %}>Refresh base_resume.md from this PDF</button>
+    <span id="md-wait" class="htmx-indicator muted small">converting with the local model…</span>
+  </form>
+  {% endif %}
+</div>

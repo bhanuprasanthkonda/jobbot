@@ -1,0 +1,16 @@
+<div id="upload">
+  <form class="pf-upload" hx-post="/p/{{ c.profile_name }}/profile/resume" hx-target="#upload" hx-swap="outerHTML"
+        hx-encoding="multipart/form-data" hx-indicator="#upload-wait">
+    <label for="resume-pdf">Upload resume (PDF, up to 5 MB)</label>
+    <input id="resume-pdf" type="file" name="file" accept=".pdf,application/pdf" required>
+    <button type="submit" class="btn-primary">Upload &amp; suggest profile values</button>
+    <span id="upload-wait" class="htmx-indicator muted small">reading the PDF…</span>
+  </form>
+  <p class="muted small pf-note">
+    {% if c.pdf %}Current: <code>resume.pdf</code>, {{ c.pdf.kb }} KB, saved {{ c.pdf.when }} — this is the file the apply bot uploads.
+    {% else %}No <code>resume.pdf</code> yet.{% endif %}
+    Contact fields come straight from the PDF text; name, education, certifications, skills and summary from the local model.
+  </p>
+  {% if c.error %}<p class="error small" role="alert">{{ c.error }}</p>{% endif %}
+  {% if c.notice %}<p class="small" role="status"><span class="badge badge-info">Resume</span> {{ c.notice }}</p>{% endif %}
+</div>

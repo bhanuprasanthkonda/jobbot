@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %} · Stats{% endblock %}
+
+{# horizontal bar chart: rows = [(label, n)], one accent colour, labels in text ink #}
+{% macro hbars(title, rows, xlabel, empty) %}
+<section class="chart">
+  <h2>{{ title }}</h2>
+  {% if rows %}
+  {% set maxn = rows|map(attribute=1)|max %}
+  {% set rowh = 22 %}
+  {% set h = rows|length * rowh + 28 %}
+  <svg viewBox="0 0 420 {{ h }}" role="img" aria-label="{{ title }}: {{ rows|map('join', ' ')|join(', ') }}">
+    {% for label, n in rows %}
+    {% set y = loop.index0 * rowh %}
+    {% set w = (n / maxn * 260)|round(1) if maxn else 0 %}
+    <text x="120" y="{{ y + 15 }}" text-anchor="end">{{ label|replace('_', ' ') }}</text>
+    <rect class="bar" x="128" y="{{ y + 4 }}" width="{{ w }}" height="14" rx="3"><title>{{ label|replace('_', ' ') }}: {{ n }}</title></rect>
+    <text x="{{ 134 + w }}" y="{{ y + 15 }}">{{ n }}</text>
+    {% endfor %}
+    <line class="axis" x1="128" y1="0" x2="128" y2="{{ h - 24 }}"/>
+    <text x="128" y="{{ h - 6 }}" class="axis-label">{{ xlabel }}</text>
+  </svg>
+  {% else %}<p class="empty">{{ empty }}</p>{% endif %}
+</section>
+{% endmacro %}
+
+{% block content %}
+<h1>Stats</h1>
+
+<div class="charts">
+<section class="chart">
+  <h2>Fit score histogram</h2>
+  {% set maxn = hist|map(attribute=1)|max %}
+  <svg viewBox="0 0 420 200" role="img" aria-label="Fit score histogram: {{ hist|map('join', ' ')|join(', ') }}">
+    {% for g in [0, 1, 2, 3] %}
+    {% set y = 150 - g * 45 %}
+    <line class="grid" x1="36" y1="{{ y }}" x2="410" y2="{{ y }}"/>
+    <text x="30" y="{{ y + 4 }}" text-anchor="end">{{ ((maxn or 0) * g / 3)|round|int }}</text>
+    {% endfor %}
+    {% for label, n in hist %}
+    {% set lo = loop.index0 * 10 %}
+    {% set bh = (n / maxn * 135)|round(1) if maxn else 0 %}
+    {% set x = 40 + loop.index0 * 37 %}
+    {% set step = 4 if lo >= 90 else (3 if lo >= 70 else (2 if lo >= 60 else 1)) %}
+    <rect x="{{ x }}" y="{{ 150 - bh }}" width="33" height="{{ bh }}" rx="3" style="fill: var(--chart-seq-{{ step }})"><title>{{ label }}: {{ n }}</title></rect>
+    {% if n %}<text x="{{ x + 16.5 }}" y="{{ 150 - bh - 4 }}" text-anchor="middle">{{ n }}</text>{% endif %}
+    <text x="{{ x + 16.5 }}" y="166" text-anchor="middle">{{ lo }}</text>
+    {% endfor %}
+    <line class="axis" x1="36" y1="150" x2="410" y2="150"/>
+    <text x="223" y="190" text-anchor="middle">fit score (bucket start)</text>
+    <text x="12" y="80" text-anchor="middle" transform="rotate(-90 12 80)">postings</text>
+  </svg>
+</section>
+
+{{ hbars('Dismiss reasons', dismiss_counts, 'count', 'Nothing dismissed yet.') }}
+{{ hbars('Applied, by status', applied_status_counts, 'count', 'Nothing applied yet.') }}
+{{ hbars('Top companies', top_companies, 'postings seen', 'No postings yet.') }}
+</div>
+{% if tune_hint %}<p class="badge badge-warning" style="white-space:normal">💡 {{ tune_hint }}</p>{% endif %}
+
+<h2>Funnel per run</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Started</th><th>Discovered</th><th>Filtered</th><th>Rejected</th><th>Scored</th><th>Queued</th><th>New today</th></tr>
+  {% for r in runs %}
+  <tr>
+    <td>{{ r.started_at }}</td><td>{{ r.discovered }}</td><td>{{ r.filtered }}</td>
+    <td>{{ r.rejected }}</td><td>{{ r.scored }}</td><td>{{ r.queued }}</td><td>{{ r.new_today }}</td>
+  </tr>
+  {% else %}<tr><td colspan="7" class="empty">No <code>jobbot run</code> invocations logged yet.</td></tr>{% endfor %}
+</table>
+</div>
+
+<h2>Spend</h2>
+<p>Today: <b>${{ '%.4f'|format(spend_today) }}</b> &nbsp;·&nbsp; All time: <b>${{ '%.4f'|format(spend_total) }}</b>
+  <span class="muted">(target: $0 in local_only mode)</span></p>
+{% endblock %}

@@ -1,0 +1,354 @@
+[
+ {
+  "key": "resume-upload-input",
+  "kind": "file",
+  "label": "Resume/CV",
+  "required": true,
+  "sel": "[data-jobbot=\"1\"]",
+  "id": "resume-upload-input",
+  "name": "resume",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "name",
+  "kind": "text",
+  "label": "Full name",
+  "required": true,
+  "sel": "[data-jobbot=\"2\"]",
+  "id": "",
+  "name": "name",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "pronouns",
+  "kind": "checkbox",
+  "label": "Pronouns",
+  "required": false,
+  "sel": "[data-jobbot=\"3\"]",
+  "id": "",
+  "name": "pronouns",
+  "path": "",
+  "options": [
+   {
+    "label": "He/him",
+    "sel": "[data-jobbot=\"4\"]"
+   },
+   {
+    "label": "She/her",
+    "sel": "[data-jobbot=\"5\"]"
+   },
+   {
+    "label": "They/them",
+    "sel": "[data-jobbot=\"6\"]"
+   },
+   {
+    "label": "Xe/xem",
+    "sel": "[data-jobbot=\"7\"]"
+   },
+   {
+    "label": "Ze/hir",
+    "sel": "[data-jobbot=\"8\"]"
+   },
+   {
+    "label": "Ey/em",
+    "sel": "[data-jobbot=\"9\"]"
+   },
+   {
+    "label": "Hir/hir",
+    "sel": "[data-jobbot=\"10\"]"
+   },
+   {
+    "label": "Fae/faer",
+    "sel": "[data-jobbot=\"11\"]"
+   },
+   {
+    "label": "Hu/hu",
+    "sel": "[data-jobbot=\"12\"]"
+   },
+   {
+    "label": "Use name only",
+    "sel": "[data-jobbot=\"13\"]"
+   },
+   {
+    "label": "Custom",
+    "sel": "[data-jobbot=\"14\"]"
+   }
+  ]
+ },
+ {
+  "key": "email",
+  "kind": "text",
+  "label": "Email",
+  "required": true,
+  "sel": "[data-jobbot=\"15\"]",
+  "id": "",
+  "name": "email",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "phone",
+  "kind": "text",
+  "label": "Phone",
+  "required": true,
+  "sel": "[data-jobbot=\"16\"]",
+  "id": "",
+  "name": "phone",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "location-input",
+  "kind": "text",
+  "label": "Current location",
+  "required": true,
+  "sel": "[data-jobbot=\"17\"]",
+  "id": "location-input",
+  "name": "location",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "org",
+  "kind": "text",
+  "label": "Current company",
+  "required": false,
+  "sel": "[data-jobbot=\"18\"]",
+  "id": "",
+  "name": "org",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "cards[f813a65a-382c-4c03-9f80-acb66987a28a][field0]",
+  "kind": "radio",
+  "label": "Are you currently eligible to work in the United States?",
+  "required": true,
+  "sel": "[data-jobbot=\"19\"]",
+  "id": "",
+  "name": "cards[f813a65a-382c-4c03-9f80-acb66987a28a][field0]",
+  "path": "",
+  "options": [
+   {
+    "label": "Yes",
+    "sel": "[data-jobbot=\"20\"]"
+   },
+   {
+    "label": "No",
+    "sel": "[data-jobbot=\"21\"]"
+   }
+  ]
+ },
+ {
+  "key": "cards[f813a65a-382c-4c03-9f80-acb66987a28a][field1]",
+  "kind": "radio",
+  "label": "Do you now or in the future require visa sponsorship to continue working in the United States?",
+  "required": true,
+  "sel": "[data-jobbot=\"22\"]",
+  "id": "",
+  "name": "cards[f813a65a-382c-4c03-9f80-acb66987a28a][field1]",
+  "path": "",
+  "options": [
+   {
+    "label": "Yes",
+    "sel": "[data-jobbot=\"23\"]"
+   },
+   {
+    "label": "No",
+    "sel": "[data-jobbot=\"24\"]"
+   }
+  ]
+ },
+ {
+  "key": "cards[f813a65a-382c-4c03-9f80-acb66987a28a][field2]",
+  "kind": "radio",
+  "label": "This role requires you to be physically located and performing work within the United States on a full-time, permanent basis. Are you currently residing in the United States full-time?",
+  "required": true,
+  "sel": "[data-jobbot=\"25\"]",
+  "id": "",
+  "name": "cards[f813a65a-382c-4c03-9f80-acb66987a28a][field2]",
+  "path": "",
+  "options": [
+   {
+    "label": "Yes",
+    "sel": "[data-jobbot=\"26\"]"
+   },
+   {
+    "label": "No",
+    "sel": "[data-jobbot=\"27\"]"
+   }
+  ]
+ },
+ {
+  "key": "cards[3d06563d-dcb5-4d12-bb64-c1a2a07219af][field0]",
+  "kind": "radio",
+  "label": "Pick the option that best reflects your experience with Laravel",
+  "required": true,
+  "sel": "[data-jobbot=\"28\"]",
+  "id": "",
+  "name": "cards[3d06563d-dcb5-4d12-bb64-c1a2a07219af][field0]",
+  "path": "",
+  "options": [
+   {
+    "label": "I have never used Laravel before.",
+    "sel": "[data-jobbot=\"29\"]"
+   },
+   {
+    "label": "I use Laravel in personal projects, but never professionally.",
+    "sel": "[data-jobbot=\"30\"]"
+   },
+   {
+    "label": "I have 0-3 years of recent experience using Laravel in a professional environment.",
+    "sel": "[data-jobbot=\"31\"]"
+   },
+   {
+    "label": "I have 4+ years of recent experience using Laravel. I am power-user of Laravel.",
+    "sel": "[data-jobbot=\"32\"]"
+   }
+  ]
+ },
+ {
+  "key": "cards[5c63e60c-6548-4da2-a440-43417b568346][field0]",
+  "kind": "radio",
+  "label": "How would you describe your current use of AI tools in your work?",
+  "required": true,
+  "sel": "[data-jobbot=\"33\"]",
+  "id": "",
+  "name": "cards[5c63e60c-6548-4da2-a440-43417b568346][field0]",
+  "path": "",
+  "options": [
+   {
+    "label": "Non-user - I do not use AI tools for work purposes",
+    "sel": "[data-jobbot=\"34\"]"
+   },
+   {
+    "label": "Light user - I have tried AI tools a few times, but don't use them daily in my work",
+    "sel": "[data-jobbot=\"35\"]"
+   },
+   {
+    "label": "Regular user - I use AI tools for a few work tasks daily or almost daily",
+    "sel": "[data-jobbot=\"36\"]"
+   },
+   {
+    "label": "Power user - I use AI tools extensively throughout my workday for multiple types of tasks",
+    "sel": "[data-jobbot=\"37\"]"
+   }
+  ]
+ },
+ {
+  "key": "cards[5c63e60c-6548-4da2-a440-43417b568346][field1]",
+  "kind": "textarea",
+  "label": "Which AI/ML tools, libraries, or platforms have you worked with professionally? For each, briefly describe the context.",
+  "required": true,
+  "sel": "[data-jobbot=\"38\"]",
+  "id": "",
+  "name": "cards[5c63e60c-6548-4da2-a440-43417b568346][field1]",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "cards[36e63723-2a4f-4e4f-ac0e-9409578cbf17][field0]",
+  "kind": "textarea",
+  "label": "We’d love to hear what inspired you about joining our team. What excites you most about the opportunity to work at Loop?",
+  "required": true,
+  "sel": "[data-jobbot=\"39\"]",
+  "id": "",
+  "name": "cards[36e63723-2a4f-4e4f-ac0e-9409578cbf17][field0]",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "eeo[gender]",
+  "kind": "select",
+  "label": "Gender",
+  "required": false,
+  "sel": "[data-jobbot=\"40\"]",
+  "id": "",
+  "name": "eeo[gender]",
+  "path": "",
+  "options": [
+   {
+    "label": "Male",
+    "sel": ""
+   },
+   {
+    "label": "Female",
+    "sel": ""
+   },
+   {
+    "label": "Decline to self-identify",
+    "sel": ""
+   }
+  ]
+ },
+ {
+  "key": "eeo[race]",
+  "kind": "select",
+  "label": "Race",
+  "required": false,
+  "sel": "[data-jobbot=\"41\"]",
+  "id": "",
+  "name": "eeo[race]",
+  "path": "",
+  "options": [
+   {
+    "label": "Hispanic or Latino",
+    "sel": ""
+   },
+   {
+    "label": "White (Not Hispanic or Latino)",
+    "sel": ""
+   },
+   {
+    "label": "Black or African American (Not Hispanic or Latino)",
+    "sel": ""
+   },
+   {
+    "label": "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "sel": ""
+   },
+   {
+    "label": "Asian (Not Hispanic or Latino)",
+    "sel": ""
+   },
+   {
+    "label": "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "sel": ""
+   },
+   {
+    "label": "Two or More Races (Not Hispanic or Latino)",
+    "sel": ""
+   },
+   {
+    "label": "Decline to self-identify",
+    "sel": ""
+   }
+  ]
+ },
+ {
+  "key": "eeo[veteran]",
+  "kind": "select",
+  "label": "Veteran status",
+  "required": false,
+  "sel": "[data-jobbot=\"42\"]",
+  "id": "",
+  "name": "eeo[veteran]",
+  "path": "",
+  "options": [
+   {
+    "label": "I am a veteran",
+    "sel": ""
+   },
+   {
+    "label": "I am not a veteran",
+    "sel": ""
+   },
+   {
+    "label": "Decline to self-identify",
+    "sel": ""
+   }
+  ]
+ }
+]

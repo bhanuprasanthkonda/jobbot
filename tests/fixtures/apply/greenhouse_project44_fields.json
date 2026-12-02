@@ -1,0 +1,156 @@
+[
+ {
+  "key": "first_name",
+  "kind": "text",
+  "label": "First Name",
+  "required": true,
+  "sel": "[data-jobbot=\"1\"]",
+  "id": "first_name",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "last_name",
+  "kind": "text",
+  "label": "Last Name",
+  "required": true,
+  "sel": "[data-jobbot=\"2\"]",
+  "id": "last_name",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "email",
+  "kind": "text",
+  "label": "Email",
+  "required": true,
+  "sel": "[data-jobbot=\"3\"]",
+  "id": "email",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "country",
+  "kind": "combobox",
+  "label": "Country",
+  "required": true,
+  "sel": "[data-jobbot=\"4\"]",
+  "id": "country",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "phone",
+  "kind": "text",
+  "label": "Phone",
+  "required": true,
+  "sel": "[data-jobbot=\"5\"]",
+  "id": "phone",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "candidate-location",
+  "kind": "combobox",
+  "label": "Location (City)",
+  "required": true,
+  "sel": "[data-jobbot=\"6\"]",
+  "id": "candidate-location",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "resume",
+  "kind": "file",
+  "label": "Resume/CV",
+  "required": false,
+  "sel": "[data-jobbot=\"7\"]",
+  "id": "resume",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "cover_letter",
+  "kind": "file",
+  "label": "Cover Letter",
+  "required": false,
+  "sel": "[data-jobbot=\"8\"]",
+  "id": "cover_letter",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_68993449",
+  "kind": "text",
+  "label": "LinkedIn Profile",
+  "required": false,
+  "sel": "[data-jobbot=\"9\"]",
+  "id": "question_68993449",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_68993450",
+  "kind": "text",
+  "label": "Website",
+  "required": false,
+  "sel": "[data-jobbot=\"10\"]",
+  "id": "question_68993450",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_68993451",
+  "kind": "combobox",
+  "label": "Are you legally authorized to work in the U.S. without the need for current or future visa sponsorship?",
+  "required": false,
+  "sel": "[data-jobbot=\"11\"]",
+  "id": "question_68993451",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "gender",
+  "kind": "combobox",
+  "label": "Gender",
+  "required": false,
+  "sel": "[data-jobbot=\"12\"]",
+  "id": "gender",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "hispanic_ethnicity",
+  "kind": "combobox",
+  "label": "Are you Hispanic/Latino?",
+  "required": false,
+  "sel": "[data-jobbot=\"13\"]",
+  "id": "hispanic_ethnicity",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "veteran_status",
+  "kind": "combobox",
+  "label": "Veteran Status",
+  "required": false,
+  "sel": "[data-jobbot=\"14\"]",
+  "id": "veteran_status",
+  "name": "",
+  "path": "",
+  "options": []
+ }
+]

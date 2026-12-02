@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profiles</h1>
+<div class="grid">
+{% for p in profiles %}
+<a class="profile-card" href="/p/{{ p.name }}/queue">
+  <h2>{{ p.name }}</h2>
+  <div class="muted small">Last run: {{ p.last_run or 'never' }}</div>
+  <div class="small" style="margin-top:.5rem">{{ p.new }} new &middot; {{ p.shortlisted }} shortlisted &middot; {{ p.applied_week }} applied this week</div>
+</a>
+{% else %}
+<p class="empty">No profiles yet — create one below.</p>
+{% endfor %}
+</div>
+<h2 id="new">New profile</h2>
+<form hx-post="/profiles" hx-target="#new-profile-result" hx-swap="innerHTML" style="display:flex;gap:.4rem;max-width:26rem">
+  <input type="text" name="name" placeholder="name, e.g. alex" pattern="[a-z0-9][a-z0-9_-]{0,31}" title="lowercase letters, digits, - or _" required style="flex:1">
+  <button type="submit" class="btn-primary">Create</button>
+</form>
+<div id="new-profile-result"></div>
+<p class="muted small">Same as <code>jobbot profile init &lt;name&gt;</code>: copies the vault templates and <code>config/</code> defaults into <code>profiles/&lt;name&gt;/</code>; then fill in <code>profile.md</code>, <code>screening_answers.md</code>, <code>base_resume.md</code> and <code>.env</code> there.</p>
+{% endblock %}

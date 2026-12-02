@@ -1,0 +1,7 @@
+{# salary chips for the card and the detail pane; expects `p`. Listed salary first, then the S7
+   estimate (levels.fyi: a link to the stored page; H-1B LCA: plain text, no link). #}
+{% if p.salary.label %}<span class="badge badge-outline">{{ p.salary.label }}</span>
+{% elif not p.salary.est %}<span class="badge badge-outline muted">salary ?</span>{% endif %}
+{% if p.salary.est %}{% if p.salary.est.url %}<a class="badge badge-est" href="{{ p.salary.est.url }}" target="_blank" rel="noopener" title="{{ p.salary.est.tip }}" aria-label="{{ p.salary.est.label }}, opens levels.fyi in a new tab">{{ p.salary.est.label }} <span aria-hidden="true">↗</span></a>
+{% else %}<span class="badge badge-est" title="{{ p.salary.est.tip }}">{{ p.salary.est.label }}</span>{% endif %}{% endif %}
+{% if p.salary.below_floor %}<span class="badge badge-warning">⚠ below floor</span>{% endif %}

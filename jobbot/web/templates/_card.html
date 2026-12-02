@@ -1,0 +1,64 @@
+<article class="card" id="card-{{ p.id }}" tabindex="0" data-id="{{ p.id }}"
+  {% if p.state.starred %}data-starred="1"{% endif %} {% if p.state.dismissed %}data-dismissed="1"{% endif %} {% if p.state.applied %}data-applied="1"{% endif %}>
+  <div class="row1">
+    <span class="fit {{ p.fit_class }}" title="fit score">{{ p.fit if p.fit is not none else '–' }}</span>
+    <a class="title" href="/p/{{ profile_name }}/job/{{ p.id }}" title="{{ p.title }}">{{ p.title }}</a>
+    <span class="company" title="{{ p.company }}">{{ p.company }}</span>
+    <span class="end">
+      {% if p.state.dismissed %}<span class="badge badge-danger">dismissed · {{ (p.state.dismiss_reason or 'other').replace('_', ' ') }}</span>{% endif %}
+      {% if p.state.applied %}<span class="badge badge-success">{{ (p.state.status or 'applied').replace('_', ' ') }}{{ ' · ' + p.state.applied_at if p.state.applied_at }}</span>{% endif %}
+      {% if p.record and p.record.resume_version %}<span class="badge badge-outline" title="resume sent: {{ p.record.resume_file }}">📄 {{ p.record.resume_version }}</span>{% endif %}
+      <span title="posted {{ p.posted_at or 'unknown' }}">{{ p.age }}</span>
+      <a class="btn btn-ghost btn-icon open-posting" href="{{ p.apply_url or p.url or '#' }}" target="_blank" rel="noopener" aria-label="Open posting" title="Open posting (o)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+      </a>
+    </span>
+  </div>
+  <div class="row2">
+    {% if p.work_mode %}<span class="badge badge-info">{{ p.work_mode }}</span>{% endif %}
+    {% if p.near_home %}<span class="badge badge-success">⭐ Near home</span>{% endif %}
+    {% if p.location %}<span class="badge">{{ p.location }}</span>{% endif %}
+    {% include "_salary.html" %}
+    <span class="badge">{{ p.source }}</span>
+  </div>
+  {% if p.reasons_list or p.gaps_list %}
+  <div class="row3">
+    {% if p.reasons_list %}<div class="why"><span class="lbl">Why</span><span class="txt">{{ p.reasons_list|join('; ') }}</span>
+      <button type="button" class="btn-ghost chev" aria-label="Expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>{% endif %}
+    {% if p.gaps_list %}<div class="gaps"><span class="lbl">Gaps</span><span class="txt">{{ p.gaps_list|join('; ') }}</span></div>{% endif %}
+  </div>
+  {% endif %}
+  {% if p.description %}
+  <details class="desc"><summary>Full description</summary><div class="prose">{{ p.description }}</div></details>
+  {% endif %}
+  {% if p.state.applied_notes or p.state.notes %}
+  <ul class="notes">
+    {% if p.state.applied_notes %}<li><span class="muted">applied</span> — {{ p.state.applied_notes }}</li>{% endif %}
+    {% for n in p.state.notes %}<li><span class="muted">{{ n.at }}</span> — {{ n.note }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if p.replies %}{% include "_replies.html" %}{% endif %}
+  {% if p.app %}{% include "_apply.html" %}{% endif %}
+  <div class="actions">
+    {% if p.state.applied %}
+    <select class="status-sel" aria-label="Application status" hx-post="/p/{{ profile_name }}/postings/{{ p.id }}/status" hx-trigger="change" hx-vals="js:{status: event.target.value}" hx-target="#card-{{ p.id }}" hx-swap="outerHTML" data-toast="Updated {{ p.company }}">
+      {% for s in application_statuses %}<option value="{{ s }}" {{ 'selected' if p.state.status == s }}>{{ s.replace('_', ' ') }}</option>{% endfor %}
+    </select>
+    {% endif %}
+    <button type="button" class="btn-ghost" popovertarget="dismiss-{{ p.id }}" title="Dismiss (x)">Dismiss</button>
+    <div id="dismiss-{{ p.id }}" class="pop-reasons" popover>
+      {% for r in dismiss_reasons %}
+      <button type="button" hx-post="/p/{{ profile_name }}/postings/{{ p.id }}/dismiss" hx-vals='{"reason": "{{ r }}"}' hx-target="#card-{{ p.id }}" hx-swap="outerHTML" data-toast="Dismissed {{ p.company }}">{{ r.replace('_', ' ') }}</button>
+      {% endfor %}
+    </div>
+    {% if not p.state.applied %}
+    <button type="button" popovertarget="applied-{{ p.id }}" title="Mark applied (a)">Applied</button>
+    <form id="applied-{{ p.id }}" class="pop-applied" popover hx-post="/p/{{ profile_name }}/postings/{{ p.id }}/applied" hx-target="#card-{{ p.id }}" hx-swap="outerHTML" data-toast="Marked {{ p.company }} applied">
+      <label>Date <input type="date" name="applied_date" value="{{ today or '' }}" required></label>
+      <label>Notes <input type="text" name="notes" placeholder="referral, recruiter…"></label>
+      <button type="submit" class="btn-primary">Mark applied</button>
+    </form>
+    {% endif %}
+    <button type="button" class="btn-primary star-btn" aria-pressed="{{ 'true' if p.state.starred else 'false' }}" hx-post="/p/{{ profile_name }}/postings/{{ p.id }}/star" hx-target="#card-{{ p.id }}" hx-swap="outerHTML" data-toast="{{ 'Unstarred' if p.state.starred else 'Starred' }} {{ p.company }}" title="Star (s)">{{ '★ Starred' if p.state.starred else '☆ Star' }}</button>
+  </div>
+</article>

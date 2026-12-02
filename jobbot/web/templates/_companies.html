@@ -1,0 +1,27 @@
+<div id="companies">
+  {% if just_added %}
+  {% set r = (manual|selectattr('name', 'equalto', just_added)|list)[0] %}
+  <p class="small">
+    {% if r.ats_type and r.ats_type != 'unknown' %}
+    <span class="badge badge-success">{{ just_added }} → {{ r.ats_type }} ({{ r.ats_slug }})</span>
+    its postings are fetched on the next <code>jobbot run</code> (next launchd slot, or <code>search.command</code> now).
+    {% else %}
+    <span class="badge badge-warning">{{ just_added }}: no ATS found</span>
+    couldn't find a Greenhouse/Lever/Ashby/SmartRecruiters/Workable/BambooHR board — try again with the company website, or check the spelling; it's retried automatically in 30 days.
+    {% endif %}
+  </p>
+  {% endif %}
+  {% if manual %}
+  <table style="max-width:640px">
+    <tr><th>Company</th><th>ATS</th><th>Last fetched</th></tr>
+    {% for r in manual %}
+    <tr>
+      <td><b>{{ r.name }}</b>{% if r.website %} <span class="muted small">{{ r.website }}</span>{% endif %}</td>
+      <td>{% if r.ats_type and r.ats_type != 'unknown' %}<span class="badge badge-success">{{ r.ats_type }}</span> <span class="muted small">{{ r.ats_slug }}</span>
+          {% elif r.ats_type %}<span class="badge badge-warning">unknown</span>{% else %}<span class="badge">pending</span>{% endif %}</td>
+      <td class="muted">{{ r.last_fetched_at or 'never' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>

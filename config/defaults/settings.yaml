@@ -1,0 +1,25 @@
+# Default preferences copied to <vault>/Config/settings.yaml the first time jobbot runs against a
+# vault that has none. Edit the vault copy, not this file.
+default_profile: example
+score_threshold: 60
+# P3a apply-with-bot: stop before Submit and wait for "Confirm submit" on the card (30 min).
+# Even when false, nothing is submitted without the "Apply with bot" click, and an application
+# with a bot-drafted free-text answer or on an experimental (generic) site always waits.
+confirm_before_submit: true
+max_applications_per_run: 5   # per apply-worker run
+min_seconds_between: 90       # between two applications
+allow_opus: false
+notify: true
+digest_dir: "Jobs/{profile}"
+# Base URL the digest's Link column points at (/p/<profile>/job/<id>). Set to
+# http://<mac-tailscale-name>:8787 so links work from a phone; null = http://127.0.0.1:<port>.
+dashboard_url: null
+# S8: the one ON/OFF switch per discovery source. `jobbot sources enable|disable <name>` (or the
+# dashboard's Settings toggles) flips a flag; profiles/<name>/criteria.yaml `sources:` overrides
+# per profile. LinkedIn/Indeed are off - the adapters stay in the code.
+sources: {greenhouse: true, lever: true, ashby: true, smartrecruiters: true, workday: true, workable: true, bamboohr: true, adzuna: true, jsearch: true, linkedin: false, indeed: false}
+# how many `companies`-table entries one discover run fetches (round-robin, oldest first)
+max_companies_per_run: 400
+# Recruiter email drafts (`jobbot draft-email`). Off by default. Writes .eml drafts to
+# profiles/<name>/data/drafts/ - jobbot never sends email; you open the draft and send it yourself.
+recruiter_drafts: false

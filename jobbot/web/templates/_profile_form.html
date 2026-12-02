@@ -1,0 +1,47 @@
+<div id="profile-form"{% if c.oob %} hx-swap-oob="outerHTML"{% endif %}>
+  {% if c.doc is none %}
+  <p class="error small">No <code>profiles/{{ c.profile_name }}/profile.md</code> — run <code>jobbot profile init {{ c.profile_name }}</code>.</p>
+  {% else %}
+  {% set doc = c.doc %}{% set suggestions = c.suggestions %}
+  {% if c.error %}<p class="error small" role="alert">{{ c.error }}</p>{% endif %}
+  {% if c.saved %}<p class="small" role="status"><span class="badge badge-success">Saved</span> written to <code>profiles/{{ c.profile_name }}/profile.md</code>.</p>{% endif %}
+  <form hx-post="/p/{{ c.profile_name }}/profile/values" hx-target="#profile-form" hx-swap="outerHTML">
+    <input type="hidden" name="sig" value="{{ c.sig }}">
+    <div class="pf-bar">
+      <span class="badge badge-outline">{{ doc.empty_count }} field{{ '' if doc.empty_count == 1 else 's' }} empty</span>
+      {% if suggestions %}<span class="badge badge-info">{{ suggestions|length }} suggestion{{ '' if suggestions|length == 1 else 's' }} from resume — not saved yet</span>{% endif %}
+      <button type="submit" class="btn-primary">Save profile</button>
+    </div>
+    {% for sec in doc.sections %}{% set si = loop.index0 %}
+    {% if sec.is_text %}
+    {% set k = 't' ~ si %}{% set s = suggestions.get(k) %}{% set shown = s.new if s else sec.text %}
+    <div class="pf-block{{ ' pf-sug' if s }}">
+      <label for="{{ k }}">{{ sec.heading }}{% if s %} <span class="badge badge-info">from resume</span>{% endif %}</label>
+      <textarea id="{{ k }}" name="{{ k }}" rows="{{ [3, shown.count('\n') + 2]|max }}">{{ shown }}</textarea>
+      {% if s %}<div class="was">was: {{ s.old.replace('\n', ' / ') if s.old.strip('-* \n') else '(empty)' }}</div>{% endif %}
+    </div>
+    {% else %}
+    <h3 class="pf-sec">{{ sec.heading }}</h3>
+    <div class="pf-grid">
+      {% for f in sec.fields %}{% set k = 'f' ~ si ~ '_' ~ loop.index0 %}{% set s = suggestions.get(k) %}
+      <div class="{{ 'pf-sug' if s }}">
+        <label for="{{ k }}">{{ f.label }}{% if s %} <span class="badge badge-info">from resume</span>{% endif %}</label>
+        <input id="{{ k }}" type="text" name="{{ k }}" value="{{ s.new if s else f.value }}"{% if f.hint %} placeholder="{{ f.hint }}"{% endif %}>
+        {% if s %}<div class="was">was: {{ s.old or '(empty)' }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      {% for k, s in suggestions.items() if k.startswith('n' ~ si ~ '_') %}
+      <div class="pf-sug">
+        <label for="{{ k }}">{{ s.label }} <span class="badge badge-info">new line from resume</span></label>
+        <input type="hidden" name="nl{{ k[1:] }}" value="{{ s.label }}">
+        <input id="{{ k }}" type="text" name="{{ k }}" value="{{ s.new }}">
+        <div class="was">will be added as a new line; clear it to skip</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endfor %}
+    <div class="pf-bar"><button type="submit" class="btn-primary">Save profile</button></div>
+  </form>
+  {% endif %}
+</div>

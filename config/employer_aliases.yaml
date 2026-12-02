@@ -1,0 +1,9 @@
+# Company name on a job board -> the legal name(s) it files H-1B LCAs under, for the salary
+# fallback (jobbot/salary/h1b.py). Both sides go through the same slug rule as the rest of the
+# bot (case, punctuation, "Inc."/"LLC"/"D/B/A ..." ignored), so write them as plain names.
+# Only add an alias you can verify - in the loaded `lca_salaries` data or as public fact; a
+# wrong one prices a posting off a different company's filings.
+#
+#   Instacart: Maplebear Inc.      # a value may also be a list of names
+Instacart: Maplebear Inc.          # Maplebear Inc. d/b/a Instacart
+Robinhood: Robinhood Markets Inc.  # the public parent (HOOD) files the engineering LCAs

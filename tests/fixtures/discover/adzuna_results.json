@@ -1,0 +1,15 @@
+{
+  "results": [
+    {
+      "id": "999888777",
+      "title": "Transportation Manager",
+      "company": {"display_name": "Acme Logistics"},
+      "location": {"display_name": "Memphis, TN"},
+      "description": "Manage inbound and outbound transportation networks.",
+      "redirect_url": "https://www.adzuna.com/details/999888777",
+      "salary_min": 105000,
+      "salary_max": 125000,
+      "created": "2026-09-10T08:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %} · Queue{% endblock %}
+{% block content %}
+<div class="filterbar">
+  {# live filtering: re-fetch the page as you type and swap only the results, count and chips
+     (not the form, so the input keeps focus). The Filter button still works without JS. #}
+  <form method="get" action="/p/{{ profile_name }}/queue"
+        hx-get="/p/{{ profile_name }}/queue" hx-trigger="input delay:250ms, change"
+        hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-select-oob="#count,#chips" hx-push-url="true">
+    <select name="location" aria-label="Location">
+      <option value="">any location</option>
+      <option value="remote" {{ 'selected' if filters.location == 'remote' }}>remote</option>
+      <option value="hybrid" {{ 'selected' if filters.location == 'hybrid' }}>hybrid</option>
+      <option value="onsite" {{ 'selected' if filters.location == 'onsite' }}>on-site/hybrid</option>
+    </select>
+    <label class="small"><input type="checkbox" name="near_home" value="1" {{ 'checked' if filters.near_home }}> ⭐ near home</label>
+    <select name="source" aria-label="Source">
+      <option value="">any source</option>
+      {% for s in sources %}<option value="{{ s }}" {{ 'selected' if filters.source == s }}>{{ s }}</option>{% endfor %}
+    </select>
+    <input type="number" name="min_fit" placeholder="min fit" aria-label="Minimum fit" value="{{ filters.min_fit if filters.min_fit is not none else '' }}" min="0" max="100" style="width:6rem">
+    <label class="small">Sort by
+      <select name="sort">
+        <option value="fit">best fit</option>
+        <option value="posted" {{ 'selected' if filters.sort == 'posted' }}>date posted (newest)</option>
+        <option value="added" {{ 'selected' if filters.sort == 'added' }}>date added to list (newest)</option>
+        <option value="pay" {{ 'selected' if filters.sort == 'pay' }}>pay (highest)</option>
+      </select>
+    </label>
+    {% if tc_floor %}<label class="small" title="hide postings whose known pay is under criteria.yaml tc_floor; unknown pay stays"><input type="checkbox" name="pay_target" value="1" {{ 'checked' if filters.pay_target }}> pay ≥ ${{ (tc_floor // 1000) }}k</label>{% endif %}
+    <input type="search" name="q" placeholder="search title / company" aria-label="Search" value="{{ filters.q or '' }}">
+    <button type="submit">Filter</button>
+    {% include "_density.html" %}
+    <span class="count"><span id="count">{{ postings|length }}</span> results</span>
+  </form>
+  <div class="chips" id="chips"{% if not chips %} hidden{% endif %}>
+    {% for label, url in chips %}<span class="chip-active">{{ label }} <a href="{{ url }}" aria-label="Remove filter {{ label }}">×</a></span>{% endfor %}
+    <a class="small" href="/p/{{ profile_name }}/queue">Clear filters</a>
+  </div>
+</div>
+{% set empty_text = ('No results for these filters.' if chips else 'Nothing new — next run at ' + next_run + '.') %}
+<div id="results">{% include "_cards.html" %}</div>
+{% endblock %}

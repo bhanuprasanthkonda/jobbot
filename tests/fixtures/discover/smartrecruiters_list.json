@@ -1,0 +1,13 @@
+{
+  "offset": 0,
+  "limit": 50,
+  "totalFound": 1,
+  "content": [
+    {
+      "id": "744000149110069",
+      "name": "Category Manager, Procurement",
+      "releasedDate": "2026-09-11T21:07:00.511Z",
+      "location": {"city": "Denver", "region": "CO", "country": "us", "remote": false}
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Companies to add by hand (S8). `jobbot companies build` seeds these with top priority;
+# `jobbot companies add "<name>" [--website URL]` appends a line here. website is optional but
+# makes resolution much more reliable (careers-page lookup + domain-label slug guess).
+companies: []

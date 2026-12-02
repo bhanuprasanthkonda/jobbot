@@ -1,0 +1,20 @@
+From: Acme <no-reply@us.greenhouse-mail.io>
+To: bot@example.com
+Subject: Update on your application to Acme
+Date: Wed, 07 Oct 2026 15:00:00 +0000
+Message-ID: <rejection-acme-1@mail.greenhouse.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Ada,
+
+Thank you for taking the time to apply for the Senior Backend Engineer role at Acme and for
+your interest in joining us. We reviewed your background with care.
+
+After careful consideration, we have decided to move forward with other candidates at this
+time. If you would like to hear about future openings, keep an eye on our careers page.
+
+Best,
+The Acme Talent team
+
+(Fake fixture, not a real message.)

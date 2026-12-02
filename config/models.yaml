@@ -1,0 +1,44 @@
+# Default model routing (see README: How model routing keeps cost near $0).
+# A profile's models.yaml, if present, replaces this file entirely.
+mode: local_only            # local_only | hybrid | cloud
+
+providers:
+  omlx:
+    type: openai_compat
+    base_url: http://localhost:8000/v1
+    api_key_env: OMLX_API_KEY
+    local: true              # free; the only provider used in local_only
+  anthropic:
+    type: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+  claude_code:
+    type: claude_code        # `claude -p` on your own Claude subscription, your own machine only
+
+models:
+  local:  {provider: omlx, model: auto, max_tokens: 800}                  # auto = whatever oMLX has loaded
+  local_long: {provider: omlx, model: auto, max_tokens: 4000}            # thinking tasks: reasoning tokens count against max_tokens
+  haiku:  {provider: anthropic, model: claude-haiku-4-5, price_in: 1, price_out: 5, max_tokens: 300, enabled: false}
+  sonnet: {provider: anthropic, model: claude-sonnet-5, price_in: 2, price_out: 10, price_cached_in: 0.20, max_tokens: 4000, prompt_cache: true, enabled: false}
+  opus:   {provider: anthropic, model: claude-opus-5, price_in: 5, price_out: 25, max_tokens: 4000, enabled: false}  # also needs settings.allow_opus
+
+# Ladders. In local_only mode the router drops every non-local entry; an empty ladder -> needs_human.
+tasks:
+  summarise_resume:     [local_long, sonnet]
+  extract_requirements: [local, haiku]
+  score:                [local, haiku]
+  classify_function:    [local]
+  tailor_resume:        [local_long, sonnet]
+  screening_answers:    [local_long, sonnet]
+  cover_letter:         [local_long, sonnet]  # apply bot: only when a form *requires* one; <= 200 words, reviewed on the card
+  validate_answer:      [local, haiku]
+  map_form_field:       [local_long, haiku]  # <= 8 fields per call, thinking off (router THINKING_TASKS); 800 tokens cut off a 20-field reply
+  drive_form:           [local_long, sonnet]
+  is_confirmation_page: [local, haiku]
+  classify_reply:       [local, haiku]        # inbox reply tracking: only when the regex phrase sets can't decide
+  json_repair:          [local, haiku]
+  extract_profile:      [local, sonnet]       # Profile tab: resume PDF -> profile suggestions
+  resume_to_markdown:   [local_long, sonnet]  # Profile tab: PDF text -> base_resume.md preview
+
+budgets:
+  daily_usd_cap: 2.00      # router refuses paid calls past this; local keeps running
+  warn_usd: 1.00

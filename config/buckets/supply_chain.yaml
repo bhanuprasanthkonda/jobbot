@@ -1,0 +1,6 @@
+# Function -> title/description keywords, for jobbot.filter.classify_function.
+# Moved out of config/criteria.yaml in S2 so criteria.functions can be a plain list of
+# bucket keys, shared shape across profiles.
+planning: ["demand planner", "supply planner", "supply chain planner", "demand planning", "supply planning", "S&OP", "IBP", "sales and operations planning", "integrated business planning", "planning manager"]
+procurement: ["procurement", "sourcing", "strategic sourcing", "category manager", "purchasing", "buyer", "supplier management"]
+logistics: ["logistics", "operations manager supply chain", "transportation", "distribution center", "warehouse operations", "fulfillment", "3PL"]

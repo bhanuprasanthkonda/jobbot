@@ -1,0 +1,73 @@
+<div id="criteria">
+  {% if error %}<p class="error small">{{ error }} — nothing was saved.</p>{% endif %}
+  {% if saved %}
+  <p class="small"><span class="badge badge-success">Saved</span>
+    written to <code>profiles/{{ profile_name }}/criteria.yaml</code> — the next <code>jobbot run</code> uses it.</p>
+  {% endif %}
+  <form hx-post="/p/{{ profile_name }}/settings/criteria" hx-target="#criteria" hx-swap="outerHTML"
+        style="display:flex;flex-wrap:wrap;gap:1.4rem;max-width:940px">
+
+    <div style="flex:1;min-width:15rem;display:flex;flex-direction:column;gap:.5rem">
+      <label>Salary floor ($)<br>
+        <input type="number" name="salary_floor" value="{{ f.salary_floor }}" min="0" step="1000"></label>
+      <label><input type="checkbox" name="keep_if_salary_unknown" value="true"
+                    {{ 'checked' if f.keep_if_salary_unknown }}> Keep postings with no salary</label>
+      <label>Max age (days)<br>
+        <input type="number" name="max_age_days" value="{{ f.max_age_days }}" min="1"></label>
+      <label>Experience (years), min / max<br>
+        <input type="number" name="seniority_min" value="{{ f.seniority_min }}" min="0" style="width:5rem">
+        <input type="number" name="seniority_max" value="{{ f.seniority_max }}" min="0" style="width:5rem"></label>
+      <label>Remote<br>
+        <select name="remote">
+          {% for o in ['any', 'remote_only', 'onsite_only'] %}
+          <option value="{{ o }}" {{ 'selected' if f.remote == o }}>{{ o }}</option>
+          {% endfor %}
+        </select></label>
+      <label><input type="checkbox" name="us_anywhere" value="true" {{ 'checked' if f.us_anywhere }}>
+        Anywhere in the US</label>
+      <label>Home base<br>
+        <input type="text" name="home_base" value="{{ f.home_base }}" placeholder="Austin, TX"></label>
+      <label>Metros (one per line)<br>
+        <textarea name="metros" rows="3" style="width:100%">{{ f.metros }}</textarea></label>
+      <label>Exclude contract roles under (months)<br>
+        <input type="number" name="exclude_contract" value="{{ f.exclude_contract }}" min="0"></label>
+      <label><input type="checkbox" name="exclude_clearance" value="true" {{ 'checked' if f.exclude_clearance }}>
+        Exclude clearance-required roles</label>
+      <label><input type="checkbox" name="exclude_no_sponsorship" value="true"
+                    {{ 'checked' if f.exclude_no_sponsorship }}> Exclude "no sponsorship" postings</label>
+    </div>
+
+    <div style="flex:1;min-width:15rem;display:flex;flex-direction:column;gap:.5rem">
+      <label>Titles (one per line)<br>
+        <textarea name="titles" rows="7" style="width:100%">{{ f.titles }}</textarea></label>
+      <label>Search queries (one per line)<br>
+        <textarea name="queries" rows="7" style="width:100%">{{ f.queries }}</textarea></label>
+      <label>Systems, <code>name: years</code> per line<br>
+        <textarea name="systems" rows="3" style="width:100%" placeholder="SAP: 3">{{ f.systems }}</textarea></label>
+    </div>
+
+    <div style="flex:1;min-width:15rem;display:flex;flex-direction:column;gap:.5rem">
+      <label>Exclude industries (one per line)<br>
+        <textarea name="exclude_industries" rows="3" style="width:100%">{{ f.exclude_industries }}</textarea></label>
+      <label>Exclude companies (one per line)<br>
+        <textarea name="exclude_companies" rows="3" style="width:100%">{{ f.exclude_companies }}</textarea></label>
+      <label>Other reject keywords (one per line)<br>
+        <textarea name="exclude_other" rows="3" style="width:100%">{{ f.exclude_other }}</textarea></label>
+      <label>H-1B seed SOC prefixes (one per line)<br>
+        <textarea name="seed_soc_prefixes" rows="2" style="width:100%">{{ f.seed_soc_prefixes }}</textarea></label>
+      <div>Functions
+        {% for group, keys in function_groups.items() %}
+        <div class="small muted" style="margin-top:.3rem">{{ group }}</div>
+        {% for k in keys %}
+        <label style="display:inline-flex;align-items:center;gap:.3rem;margin:.1rem .7rem .1rem 0">
+          <input type="checkbox" name="functions" value="{{ k }}" {{ 'checked' if k in functions }}> {{ k }}</label>
+        {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div style="flex-basis:100%">
+      <button type="submit" class="btn-primary">Save search criteria</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,283 @@
+[
+ {
+  "key": "[data-jobbot=\"1\"]",
+  "kind": "file",
+  "label": "",
+  "required": false,
+  "sel": "[data-jobbot=\"1\"]",
+  "id": "",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "_systemfield_name",
+  "kind": "text",
+  "label": "Full Name",
+  "required": true,
+  "sel": "[data-jobbot=\"2\"]",
+  "id": "_systemfield_name",
+  "name": "_systemfield_name",
+  "path": "_systemfield_name",
+  "options": []
+ },
+ {
+  "key": "_systemfield_email",
+  "kind": "text",
+  "label": "Email",
+  "required": true,
+  "sel": "[data-jobbot=\"3\"]",
+  "id": "_systemfield_email",
+  "name": "_systemfield_email",
+  "path": "_systemfield_email",
+  "options": []
+ },
+ {
+  "key": "8039f8aa-c269-467e-bdea-dec068474224",
+  "kind": "text",
+  "label": "Phone",
+  "required": true,
+  "sel": "[data-jobbot=\"4\"]",
+  "id": "8039f8aa-c269-467e-bdea-dec068474224",
+  "name": "8039f8aa-c269-467e-bdea-dec068474224",
+  "path": "8039f8aa-c269-467e-bdea-dec068474224",
+  "options": []
+ },
+ {
+  "key": "_systemfield_location",
+  "kind": "combobox",
+  "label": "Location",
+  "required": true,
+  "sel": "[data-jobbot=\"5\"]",
+  "id": "",
+  "name": "",
+  "path": "_systemfield_location",
+  "options": []
+ },
+ {
+  "key": "_systemfield_resume",
+  "kind": "file",
+  "label": "Resume",
+  "required": true,
+  "sel": "[data-jobbot=\"6\"]",
+  "id": "_systemfield_resume",
+  "name": "",
+  "path": "_systemfield_resume",
+  "options": []
+ },
+ {
+  "key": "dbb7e595-3d7b-4a1f-b0b6-76497b74b4cb",
+  "kind": "text",
+  "label": "LinkedIn Profile",
+  "required": true,
+  "sel": "[data-jobbot=\"7\"]",
+  "id": "dbb7e595-3d7b-4a1f-b0b6-76497b74b4cb",
+  "name": "dbb7e595-3d7b-4a1f-b0b6-76497b74b4cb",
+  "path": "dbb7e595-3d7b-4a1f-b0b6-76497b74b4cb",
+  "options": []
+ },
+ {
+  "key": "c3b703ef-a272-4a7b-9eab-bb9422cc33ec_b0a5aba8-dbb7-41a9-b548-f72cc3e48956",
+  "kind": "radio",
+  "label": "What pronouns would you like our team to use when addressing you?",
+  "required": false,
+  "sel": "[data-jobbot=\"8\"]",
+  "id": "",
+  "name": "c3b703ef-a272-4a7b-9eab-bb9422cc33ec_b0a5aba8-dbb7-41a9-b548-f72cc3e48956",
+  "path": "",
+  "options": [
+   {
+    "label": "He/Him",
+    "sel": "[data-jobbot=\"9\"]"
+   },
+   {
+    "label": "She/Her",
+    "sel": "[data-jobbot=\"10\"]"
+   },
+   {
+    "label": "They/Them",
+    "sel": "[data-jobbot=\"11\"]"
+   },
+   {
+    "label": "Prefer not to say",
+    "sel": "[data-jobbot=\"12\"]"
+   },
+   {
+    "label": "Not represented here",
+    "sel": "[data-jobbot=\"13\"]"
+   }
+  ]
+ },
+ {
+  "key": "e01a85db-feaa-42b3-a9ad-69b1dcbbab3f",
+  "kind": "yesno",
+  "label": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?",
+  "required": true,
+  "sel": "[data-jobbot=\"14\"]",
+  "id": "",
+  "name": "e01a85db-feaa-42b3-a9ad-69b1dcbbab3f",
+  "path": "e01a85db-feaa-42b3-a9ad-69b1dcbbab3f",
+  "options": [
+   {
+    "label": "Yes",
+    "sel": "[data-jobbot=\"15\"]"
+   },
+   {
+    "label": "No",
+    "sel": "[data-jobbot=\"16\"]"
+   }
+  ]
+ },
+ {
+  "key": "790b5934-74f5-46f5-897a-675b7f37f2f3",
+  "kind": "yesno",
+  "label": "Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+  "required": true,
+  "sel": "[data-jobbot=\"17\"]",
+  "id": "",
+  "name": "790b5934-74f5-46f5-897a-675b7f37f2f3",
+  "path": "790b5934-74f5-46f5-897a-675b7f37f2f3",
+  "options": [
+   {
+    "label": "Yes",
+    "sel": "[data-jobbot=\"18\"]"
+   },
+   {
+    "label": "No",
+    "sel": "[data-jobbot=\"19\"]"
+   }
+  ]
+ },
+ {
+  "key": "LinkedIn",
+  "kind": "checkbox",
+  "label": "How did you hear about this opportunity? (select all that apply)",
+  "required": false,
+  "sel": "[data-jobbot=\"20\"]",
+  "id": "",
+  "name": "LinkedIn",
+  "path": "",
+  "options": [
+   {
+    "label": "LinkedIn",
+    "sel": "[data-jobbot=\"21\"]"
+   },
+   {
+    "label": "Glassdoor",
+    "sel": "[data-jobbot=\"22\"]"
+   },
+   {
+    "label": "Notion Blog",
+    "sel": "[data-jobbot=\"23\"]"
+   },
+   {
+    "label": "Notion Employee",
+    "sel": "[data-jobbot=\"24\"]"
+   },
+   {
+    "label": "Notion Website",
+    "sel": "[data-jobbot=\"25\"]"
+   },
+   {
+    "label": "Billboard/Outdoor Ads",
+    "sel": "[data-jobbot=\"26\"]"
+   },
+   {
+    "label": "Conference or Meetup",
+    "sel": "[data-jobbot=\"27\"]"
+   }
+  ]
+ },
+ {
+  "key": "32011e5d-9209-4292-a5dc-a036f34ccb4d__systemfield_eeoc_gender",
+  "kind": "radio",
+  "label": "Gender",
+  "required": false,
+  "sel": "[data-jobbot=\"28\"]",
+  "id": "",
+  "name": "32011e5d-9209-4292-a5dc-a036f34ccb4d__systemfield_eeoc_gender",
+  "path": "",
+  "options": [
+   {
+    "label": "Male",
+    "sel": "[data-jobbot=\"29\"]"
+   },
+   {
+    "label": "Female",
+    "sel": "[data-jobbot=\"30\"]"
+   },
+   {
+    "label": "Decline to self-identify",
+    "sel": "[data-jobbot=\"31\"]"
+   }
+  ]
+ },
+ {
+  "key": "32011e5d-9209-4292-a5dc-a036f34ccb4d__systemfield_eeoc_race",
+  "kind": "radio",
+  "label": "Race",
+  "required": false,
+  "sel": "[data-jobbot=\"32\"]",
+  "id": "",
+  "name": "32011e5d-9209-4292-a5dc-a036f34ccb4d__systemfield_eeoc_race",
+  "path": "",
+  "options": [
+   {
+    "label": "Hispanic or Latino",
+    "sel": "[data-jobbot=\"33\"]"
+   },
+   {
+    "label": "White (Not Hispanic or Latino)",
+    "sel": "[data-jobbot=\"34\"]"
+   },
+   {
+    "label": "Black or African American (Not Hispanic or Latino)",
+    "sel": "[data-jobbot=\"35\"]"
+   },
+   {
+    "label": "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "sel": "[data-jobbot=\"36\"]"
+   },
+   {
+    "label": "Asian (Not Hispanic or Latino)",
+    "sel": "[data-jobbot=\"37\"]"
+   },
+   {
+    "label": "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "sel": "[data-jobbot=\"38\"]"
+   },
+   {
+    "label": "Two or More Races (Not Hispanic or Latino)",
+    "sel": "[data-jobbot=\"39\"]"
+   },
+   {
+    "label": "Decline to self-identify",
+    "sel": "[data-jobbot=\"40\"]"
+   }
+  ]
+ },
+ {
+  "key": "32011e5d-9209-4292-a5dc-a036f34ccb4d__systemfield_eeoc_veteran_status",
+  "kind": "radio",
+  "label": "Veteran Status",
+  "required": false,
+  "sel": "[data-jobbot=\"41\"]",
+  "id": "",
+  "name": "32011e5d-9209-4292-a5dc-a036f34ccb4d__systemfield_eeoc_veteran_status",
+  "path": "",
+  "options": [
+   {
+    "label": "I identify as one or more of the classifications of protected veteran listed above",
+    "sel": "[data-jobbot=\"42\"]"
+   },
+   {
+    "label": "I am not a protected veteran",
+    "sel": "[data-jobbot=\"43\"]"
+   },
+   {
+    "label": "I decline to self-identify for protected veteran status",
+    "sel": "[data-jobbot=\"44\"]"
+   }
+  ]
+ }
+]

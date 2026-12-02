@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %} · Shortlist{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <h1 style="margin:0">Shortlist <span class="muted">(<span id="count">{{ postings|length }}</span>)</span></h1>
+  <span style="margin-left:auto">{% include "_density.html" %}</span>
+</div>
+{% set empty_text = 'Nothing starred yet — press s on a queue card.' %}
+{% include "_cards.html" %}
+{% endblock %}

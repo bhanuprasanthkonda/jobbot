@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %} · All{% endblock %}
+{% block content %}
+<h1>All postings <span class="muted">({{ postings|length }})</span></h1>
+<form class="toolbar" method="get" action="/p/{{ profile_name }}/all">
+  <select name="status" aria-label="Status">
+    <option value="">any status</option>
+    {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if filters.status == s }}>{{ s }}</option>{% endfor %}
+  </select>
+  <select name="sort" aria-label="Sort">
+    <option value="discovered" {{ 'selected' if filters.sort == 'discovered' }}>newest first</option>
+    <option value="fit" {{ 'selected' if filters.sort == 'fit' }}>fit desc</option>
+    <option value="company" {{ 'selected' if filters.sort == 'company' }}>company</option>
+    <option value="status" {{ 'selected' if filters.sort == 'status' }}>status</option>
+  </select>
+  <button type="submit">Filter</button>
+  <a class="btn btn-ghost" href="/p/{{ profile_name }}/all?status={{ filters.status }}&amp;sort={{ filters.sort }}&amp;export=csv">Export CSV</a>
+</form>
+<div class="table-wrap">
+<table>
+  <tr><th>Fit</th><th>Status</th><th>Company</th><th>Title</th><th>Location</th><th>Source</th><th>Reason</th><th>Review</th></tr>
+  {% for p in postings %}
+  <tr>
+    <td><span class="fit {{ p.fit_class }}">{{ p.fit if p.fit is not none else '–' }}</span></td>
+    <td><span class="badge">{{ p.status }}</span></td>
+    <td><b>{{ p.company }}</b></td>
+    <td><a href="/p/{{ profile_name }}/job/{{ p.id }}">{{ p.title }}</a></td>
+    <td>{{ p.location or '–' }}</td>
+    <td>{{ p.source }}</td>
+    <td class="muted">{{ p.reason or '' }}</td>
+    <td>
+      {% if p.state.starred %}<span class="badge badge-info">starred</span>{% endif %}
+      {% if p.state.dismissed %}<span class="badge badge-danger">dismissed: {{ p.state.dismiss_reason }}</span>{% endif %}
+      {% if p.state.applied %}<span class="badge badge-success">applied</span>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %} · Applied{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <h1 style="margin:0">Applied <span class="muted">(<span id="count">{{ postings|length }}</span>)</span></h1>
+  <span style="margin-left:auto">{% include "_density.html" %}</span>
+</div>
+{% set empty_text = 'Nothing marked applied yet.' %}
+{% include "_cards.html" %}
+{% endblock %}

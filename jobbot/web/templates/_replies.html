@@ -1,0 +1,17 @@
+{# P4 reply suggestions on an applied card. Expects p (p.replies: id, kind, label, status, sender, date,
+   subject) and profile_name. A suggestion only: Apply writes the status the dropdown would (the "Got it"
+   on an acknowledgement writes nothing), Ignore dismisses it - nothing changes without a click. #}
+<div class="reply-chips">
+  {% for r in p.replies %}
+  {% set base = '/p/' ~ profile_name ~ '/replies/' ~ r.id %}
+  <div class="reply-chip">
+    <span class="badge badge-{{ 'danger' if r.kind == 'rejected' else 'success' if r.kind == 'interview' else 'info' }}" title="{{ r.subject }}">Looks like: {{ r.label }} — {{ r.sender }}, {{ r.date }}</span>
+    {% if r.status %}
+    <button type="button" class="btn-primary" hx-post="{{ base }}/accept" hx-target="#card-{{ p.id }}" hx-swap="outerHTML" data-toast="Marked {{ p.company }} {{ r.status }}" title="Set the status to {{ r.status }}">Apply</button>
+    <button type="button" class="btn-ghost" hx-post="{{ base }}/ignore" hx-target="#card-{{ p.id }}" hx-swap="outerHTML" title="Not what this email says; dismiss the suggestion">Ignore</button>
+    {% else %}
+    <button type="button" class="btn-ghost" hx-post="{{ base }}/accept" hx-target="#card-{{ p.id }}" hx-swap="outerHTML" title="Dismiss this note">Got it</button>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>

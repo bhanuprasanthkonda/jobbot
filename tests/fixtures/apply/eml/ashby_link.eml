@@ -1,0 +1,11 @@
+From: Ashby <no-reply@ashbyhq.com>
+To: bot@example.com
+Subject: Verify your email
+Date: Mon, 05 Oct 2026 12:01:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Please confirm your email address.</p>
+<p><a href="https://click.tracker.example.net/ls/click?u=abc">Track</a></p>
+<p><a href="https://jobs.ashbyhq.com/verify-email?token=t0k3n&amp;app=1">Verify email</a></p>
+</body></html>

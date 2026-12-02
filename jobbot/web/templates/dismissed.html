@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %} · Dismissed{% endblock %}
+{% block content %}
+<h1>Dismissed <span class="muted">({{ postings|length }})</span></h1>
+<div class="table-wrap">
+<table>
+  <tr><th>Reason</th><th>Fit</th><th>Company</th><th>Title</th><th>Source</th></tr>
+  {% for p in postings %}
+  <tr>
+    <td><span class="badge badge-danger">{{ p.state.dismiss_reason or 'other' }}</span></td>
+    <td><span class="fit {{ p.fit_class }}">{{ p.fit if p.fit is not none else '–' }}</span></td>
+    <td><b>{{ p.company }}</b></td>
+    <td><a href="/p/{{ profile_name }}/job/{{ p.id }}">{{ p.title }}</a></td>
+    <td><span class="badge">{{ p.source }}</span></td>
+  </tr>
+  {% else %}<tr><td colspan="5" class="empty">Nothing dismissed yet.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

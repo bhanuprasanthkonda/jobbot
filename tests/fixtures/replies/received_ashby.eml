@@ -1,0 +1,18 @@
+From: Acme <no-reply@ashbyhq.com>
+To: bot@example.com
+Subject: Thanks for applying to Acme
+Date: Mon, 05 Oct 2026 12:05:00 +0000
+Message-ID: <received-acme-1@mail.ashby.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Ada,
+
+We've received your application for Senior Backend Engineer. Our team will review it carefully.
+
+If your background is a match, a recruiter will reach out to schedule an interview. If we
+decide not to move forward, we will let you know.
+
+Thank you for your interest in Acme!
+
+(Fake fixture, not a real message.)

@@ -1,0 +1,64 @@
+{# right-hand detail pane (split view) and the body of job.html. Expects `p`, `history`. #}
+<div class="detail-head">
+  <span class="fit {{ p.fit_class }}">{{ p.fit if p.fit is not none else '–' }}</span>
+  <div class="detail-title">
+    <a class="title" href="/p/{{ profile_name }}/job/{{ p.id }}">{{ p.title }}</a>
+    <div class="company">{{ p.company }} <span class="muted small">· posted {{ p.posted_at or '?' }} · {{ p.age }}</span></div>
+  </div>
+  <a class="btn open-posting" href="{{ p.apply_url or p.url or '#' }}" target="_blank" rel="noopener">Open posting ↗</a>
+</div>
+<div class="row2">
+  {% if p.work_mode %}<span class="badge badge-info">{{ p.work_mode }}</span>{% endif %}
+  {% if p.near_home %}<span class="badge badge-success">⭐ Near home</span>{% endif %}
+  {% if p.location %}<span class="badge">{{ p.location }}</span>{% endif %}
+  {% include "_salary.html" %}
+  <span class="badge">{{ p.source }}</span>
+  {% if p.state.starred %}<span class="badge badge-info">★ starred</span>{% endif %}
+  {% if p.state.dismissed %}<span class="badge badge-danger">dismissed · {{ (p.state.dismiss_reason or 'other').replace('_', ' ') }}</span>{% endif %}
+  {% if p.state.applied %}<span class="badge badge-success">{{ (p.state.status or 'applied').replace('_', ' ') }} · {{ p.state.applied_at }}</span>{% endif %}
+</div>
+{% if p.reasons_list %}<p class="small"><span class="muted">Why</span> {{ p.reasons_list|join('; ') }}</p>{% endif %}
+{% if p.gaps_list %}<p class="small gaps-text"><span class="muted">Gaps</span> {{ p.gaps_list|join('; ') }}</p>{% endif %}
+
+{% if p.state.applied %}
+<p><label class="small muted">Status
+  <select hx-post="/p/{{ profile_name }}/postings/{{ p.id }}/status" hx-trigger="change" hx-vals="js:{status: event.target.value}" hx-target="#card-{{ p.id }}" hx-swap="outerHTML">
+    {% for s in application_statuses %}<option value="{{ s }}" {{ 'selected' if p.state.status == s }}>{{ s.replace('_', ' ') }}</option>{% endfor %}
+  </select></label></p>
+{% endif %}
+
+{% if p.record %}{% set r = p.record %}
+<h2>Application record</h2>
+<dl class="small record">
+  <dt>Submitted</dt><dd>{{ r.submitted_at }} <span class="muted">({{ r.recorded_by }})</span></dd>
+  <dt>Posting</dt><dd>{% if r.posting_url %}<a href="{{ r.posting_url }}" target="_blank" rel="noopener">{{ r.posting_url }}</a>{% else %}<span class="muted">none</span>{% endif %}</dd>
+  <dt>Resume</dt><dd>{% if r.resume_file %}<code>{{ r.resume_version }}</code> <span class="muted">{{ r.resume_file }}</span>{% else %}<span class="muted">not recorded</span>{% endif %}</dd>
+  <dt>Cover letter</dt><dd>{% if r.cover_letter %}<details><summary>sent</summary><div class="prose">{{ r.cover_letter }}</div></details>{% else %}<span class="muted">none</span>{% endif %}</dd>
+  <dt>JD</dt><dd>{% if r.jd_text %}<details><summary>snapshot ({{ r.jd_text|length }} chars)</summary><div class="prose">{{ r.jd_text }}</div></details>{% else %}<span class="muted">none captured</span>{% endif %}</dd>
+</dl>
+{% endif %}
+
+<h2>Description</h2>
+{% if p.description %}<div class="prose">{{ p.description }}</div>{% else %}<p class="muted">No description captured.</p>{% endif %}
+
+<h2>Notes</h2>
+{% if p.state.applied_notes or p.state.notes %}
+<ul class="notes">
+  {% if p.state.applied_notes %}<li><span class="muted">applied</span> — {{ p.state.applied_notes }}</li>{% endif %}
+  {% for n in p.state.notes %}<li><span class="muted">{{ n.at }}</span> — {{ n.note }}</li>{% endfor %}
+</ul>
+{% endif %}
+<form hx-post="/p/{{ profile_name }}/postings/{{ p.id }}/note" hx-target="#card-{{ p.id }}" hx-swap="outerHTML" style="display:flex;gap:.4rem;max-width:40rem">
+  <input type="text" name="text" placeholder="add a note" style="flex:1" required>
+  <button type="submit">Add</button>
+</form>
+
+<h2>History</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>When</th><th>Action</th><th>Value</th><th>Note</th></tr>
+  {% for h in history %}
+  <tr><td>{{ h.at }}</td><td>{{ h.action }}</td><td>{{ h.value or '' }}</td><td class="muted">{{ h.note or '' }}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No actions recorded yet.</td></tr>{% endfor %}
+</table>
+</div>

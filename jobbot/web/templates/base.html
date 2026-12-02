@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jobbot{{ ' — ' + profile_name if profile_name }}{% block title %}{% endblock %}</title>
+<script>
+  // resolve the theme before first paint: manual choice in localStorage wins, else system
+  (function () { var t = null; try { t = localStorage.getItem('jobbot.theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); })();
+</script>
+<link rel="stylesheet" href="/static/app.css?v={{ static_version }}">
+<script src="https://unpkg.com/htmx.org@1.9.12"></script>
+<script src="/static/app.js?v={{ static_version }}" defer></script>
+</head>
+<body hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}' data-page="{{ active or '' }}" data-profile="{{ profile_name or '' }}">
+<header class="hdr">
+  <a class="brand" href="/">jobbot</a>
+  {% if profile_name %}
+  {% set tab = active if active != 'job' else 'queue' %}
+  {% if all_profiles|length <= 3 %}
+  <div class="seg" role="group" aria-label="Profile">
+    {% for p in all_profiles %}<a href="/p/{{ p }}/{{ tab }}"{% if p == profile_name %} aria-current="true"{% endif %}>{{ p }}</a>{% endfor %}
+    <a href="/#new" title="New profile" aria-label="New profile">+</a>
+  </div>
+  {% else %}
+  <select aria-label="Profile" onchange="if(this.value) location.href='/p/'+this.value+'/{{ tab }}'">
+    {% for p in all_profiles %}<option value="{{ p }}" {{ 'selected' if p == profile_name }}>{{ p }}</option>{% endfor %}
+  </select>
+  {% endif %}
+  <nav>
+    {% for t, label in [('queue','Queue'),('shortlist','Shortlist'),('applied','Applied'),('dismissed','Dismissed'),('all','All'),('stats','Stats'),('usage','Usage'),('profile','Profile'),('settings','Settings')] %}
+    <a href="/p/{{ profile_name }}/{{ t }}"{% if active == t %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  <div class="right">
+    {% if profile_name %}
+    <button type="button" id="undo-btn" class="btn-ghost" hidden hx-post="/p/{{ profile_name }}/undo" hx-trigger="click, jobbot:undo" hx-swap="none">Undo</button>
+    <button type="button" id="help-btn" class="btn-ghost btn-icon" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+    {% endif %}
+    <button type="button" id="theme-toggle" class="btn-ghost btn-icon" aria-label="Toggle theme" title="Toggle light/dark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 12.4 3z"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+{% if profile_name %}
+<dialog id="help" class="help">
+  <b>Keyboard shortcuts</b>
+  <dl>
+    <dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>next / previous card</dd>
+    <dt><kbd>s</kbd></dt><dd>star / unstar</dd>
+    <dt><kbd>x</kbd></dt><dd>dismiss (pick a reason)</dd>
+    <dt><kbd>a</kbd></dt><dd>mark applied</dd>
+    <dt><kbd>b</kbd></dt><dd>apply with bot</dd>
+    <dt><kbd>o</kbd></dt><dd>open posting in a new tab</dd>
+    <dt><kbd>e</kbd></dt><dd>expand why / gaps</dd>
+    <dt><kbd>?</kbd></dt><dd>this overlay</dd>
+    <dt><kbd>Esc</kbd></dt><dd>close</dd>
+  </dl>
+  <form method="dialog" style="margin-top:.8rem;text-align:right"><button>Close</button></form>
+</dialog>
+{% endif %}
+</body>
+</html>

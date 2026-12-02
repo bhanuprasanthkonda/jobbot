@@ -1,0 +1,15 @@
+From: Acme Recruiting <no-reply@hire.lever.co>
+To: bot@example.com
+Subject: Interview invitation - Senior Backend Engineer at Acme
+Date: Thu, 08 Oct 2026 09:30:00 +0000
+Message-ID: <invite-acme-1@mail.lever.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hi Ada,</p>
+<p>Thanks for your patience. The team enjoyed your application and we would like to schedule a
+30 minute call to talk about the Senior Backend Engineer role.</p>
+<p>Please pick a time that works for you: <a href="https://calendly.com/acme-recruiter/30min">book a slot</a></p>
+<p>The Acme Recruiting team</p>
+</body></html>

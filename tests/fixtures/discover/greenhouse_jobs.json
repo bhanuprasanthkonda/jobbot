@@ -1,0 +1,13 @@
+{
+  "jobs": [
+    {
+      "id": 8172487,
+      "absolute_url": "https://acme.example.com/jobs/search?gh_jid=8172487",
+      "updated_at": "2026-09-12T13:25:25-04:00",
+      "first_published": "2026-09-03T13:30:34-04:00",
+      "location": {"name": "Austin, TX"},
+      "title": "Senior Demand Planner",
+      "content": "&lt;h2&gt;About the role&lt;/h2&gt;&lt;p&gt;Own the S&amp;OP process. Base salary $120,000 - $150,000.&lt;/p&gt;"
+    }
+  ]
+}

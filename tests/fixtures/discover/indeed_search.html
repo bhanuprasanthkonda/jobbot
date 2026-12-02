@@ -1,0 +1,19 @@
+<html><body>
+<div id="mosaic-provider-jobcards">
+  <div class="job_seen_beacon" data-jk="abc123def456">
+    <h2 class="jobTitle"><a href="/rc/clk?jk=abc123def456&fccid=x">Platform Engineer</a></h2>
+    <span data-testid="company-name">Acme Manufacturing</span>
+    <div data-testid="text-location">Detroit, MI</div>
+    <a href="https://jobs.lever.co/acme/def-456">Apply on company site</a>
+  </div>
+  <div class="job_seen_beacon" data-jk="zzz999">
+    <h2 class="jobTitle"><a href="/rc/clk?jk=zzz999">Data Platform Engineer</a></h2>
+    <span data-testid="company-name">Gamma Inc</span>
+    <div data-testid="text-location">Remote</div>
+  </div>
+  <div class="job_seen_beacon">
+    <!-- no jk anywhere: should be skipped -->
+    <h2 class="jobTitle"><a href="/rc/clk">No id</a></h2>
+  </div>
+</div>
+</body></html>

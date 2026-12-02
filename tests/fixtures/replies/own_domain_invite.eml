@@ -1,0 +1,16 @@
+From: Jane Doe <jane@acme.com>
+To: bot@example.com
+Subject: Next steps
+Date: Fri, 09 Oct 2026 14:00:00 +0000
+Message-ID: <own-domain-acme-1@mail.acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Ada,
+
+I'm a recruiter at Acme and I'd like to speak with you about the Senior Backend Engineer role.
+What is your availability this week?
+
+Jane
+
+(Fake fixture, not a real message.)

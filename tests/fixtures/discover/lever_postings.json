@@ -1,0 +1,14 @@
+[
+  {
+    "id": "abc-123",
+    "text": "Strategic Sourcing Manager",
+    "hostedUrl": "https://jobs.lever.co/acme/abc-123",
+    "applyUrl": "https://jobs.lever.co/acme/abc-123/apply",
+    "createdAt": 1700000000000,
+    "categories": {"location": "Chicago, IL", "team": "Procurement", "commitment": "Full-time"},
+    "description": "<p>Lead strategic sourcing for direct materials. $130,000-$160,000.</p>",
+    "lists": [
+      {"text": "Requirements", "content": "<ul><li>7+ years sourcing</li></ul>"}
+    ]
+  }
+]

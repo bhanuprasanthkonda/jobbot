@@ -1,0 +1,17 @@
+{# Settings → Bot email. Expects profile_name, bot_email, imap_host, imap_user, imap_password_set,
+   optional error / saved. The password is never rendered back. #}
+<form id="bot-email" hx-post="/p/{{ profile_name }}/settings/bot-email" hx-target="#bot-email" hx-swap="outerHTML" class="bot-email" autocomplete="off">
+  <label>Application email <span class="muted small">(goes on the forms; written to profile.md <code>Email:</code>)</span>
+    <input type="email" name="email" value="{{ bot_email }}" placeholder="you.jobbot@example.com"></label>
+  <label>IMAP host <input type="text" name="imap_host" value="{{ imap_host }}"></label>
+  <label>IMAP user <input type="email" name="imap_user" value="{{ imap_user }}" placeholder="usually the same address"></label>
+  <label>IMAP app password <span class="muted small">({{ 'saved ✓ — leave blank to keep' if imap_password_set else 'not set' }})</span>
+    <input type="password" name="imap_password" value="" autocomplete="new-password" placeholder="{{ '••••••••' if imap_password_set else 'Gmail app password' }}"></label>
+  <span class="row-btns">
+    <button type="submit" class="btn-primary">Save</button>
+    <button type="button" hx-post="/p/{{ profile_name }}/settings/bot-email/test" hx-target="#imap-test" hx-swap="innerHTML" hx-indicator="#imap-wait">Test connection</button>
+    <span id="imap-wait" class="htmx-indicator muted small">connecting…</span>
+    <span id="imap-test" class="small" role="status"></span>
+  </span>
+  {% if error %}<p class="error small" role="alert">{{ error }}</p>{% elif saved %}<p class="small"><span class="badge badge-success">saved ✓</span></p>{% endif %}
+</form>

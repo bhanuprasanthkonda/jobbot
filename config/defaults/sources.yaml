@@ -1,0 +1,37 @@
+# S8: per-source tuning + overrides only. The company universe lives in each profile DB's
+# `companies` table (`jobbot companies build` / `resolve`); the `companies:` list here is a small
+# set of hand-pinned boards fetched every run regardless of round-robin, `# IT-staffing / body-shop H-1B filers: real companies, not where these profiles want to apply.
+# Prefix match, case-insensitive ("Cognizant" covers "Cognizant Technology Solutions Us").
+blocklist:
+- Cognizant
+- Infosys
+- Tata Consultancy
+- Wipro
+- Hcl America
+- Tech Mahindra
+- Compunnel
+- LTIMindtree
+- Mphasis
+- Randstad
+- Kforce
+- Virtusa
+- Skilltune
+- Capgemini
+location: United States
+remote_variants:
+- true
+- false
+aggregators:
+  adzuna:
+    country: us
+    salary_min: 120000
+    max_requests_per_day: null
+  jsearch:
+    country: us
+    salary_min: null
+    max_requests_per_day: 6
+browser_sources:
+  linkedin:
+    min_interval_hours: 3
+  indeed:
+    min_interval_hours: 3

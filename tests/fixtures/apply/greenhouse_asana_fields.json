@@ -1,0 +1,271 @@
+[
+ {
+  "key": "first_name",
+  "kind": "text",
+  "label": "First Name",
+  "required": true,
+  "sel": "[data-jobbot=\"1\"]",
+  "id": "first_name",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "last_name",
+  "kind": "text",
+  "label": "Last Name",
+  "required": true,
+  "sel": "[data-jobbot=\"2\"]",
+  "id": "last_name",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "email",
+  "kind": "text",
+  "label": "Email",
+  "required": true,
+  "sel": "[data-jobbot=\"3\"]",
+  "id": "email",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "country",
+  "kind": "combobox",
+  "label": "Country",
+  "required": true,
+  "sel": "[data-jobbot=\"4\"]",
+  "id": "country",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "phone",
+  "kind": "text",
+  "label": "Phone",
+  "required": true,
+  "sel": "[data-jobbot=\"5\"]",
+  "id": "phone",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "candidate-location",
+  "kind": "combobox",
+  "label": "Location (City)",
+  "required": true,
+  "sel": "[data-jobbot=\"6\"]",
+  "id": "candidate-location",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "resume",
+  "kind": "file",
+  "label": "Resume/CV",
+  "required": true,
+  "sel": "[data-jobbot=\"7\"]",
+  "id": "resume",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "cover_letter",
+  "kind": "file",
+  "label": "Cover Letter",
+  "required": false,
+  "sel": "[data-jobbot=\"8\"]",
+  "id": "cover_letter",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250954",
+  "kind": "text",
+  "label": "LinkedIn Profile",
+  "required": false,
+  "sel": "[data-jobbot=\"9\"]",
+  "id": "question_67250954",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250955",
+  "kind": "text",
+  "label": "Github Profile",
+  "required": false,
+  "sel": "[data-jobbot=\"10\"]",
+  "id": "question_67250955",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250956",
+  "kind": "combobox",
+  "label": "[Optional] Pronouns - how should we refer to you in the third person?",
+  "required": false,
+  "sel": "[data-jobbot=\"11\"]",
+  "id": "question_67250956",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250957",
+  "kind": "text",
+  "label": "[Optional, if \"other\" is selected above] My pronouns are",
+  "required": false,
+  "sel": "[data-jobbot=\"12\"]",
+  "id": "question_67250957",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250958",
+  "kind": "combobox",
+  "label": "Do you now, or will you in the future, require immigration sponsorship for work authorization to work in this location?",
+  "required": true,
+  "sel": "[data-jobbot=\"13\"]",
+  "id": "question_67250958",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250959",
+  "kind": "text",
+  "label": "Current Company",
+  "required": true,
+  "sel": "[data-jobbot=\"14\"]",
+  "id": "question_67250959",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250960",
+  "kind": "text",
+  "label": "Current Title",
+  "required": true,
+  "sel": "[data-jobbot=\"15\"]",
+  "id": "question_67250960",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250961",
+  "kind": "combobox",
+  "label": "Asana is seeking the below information for the exclusive and limited purpose of complying with U.S. export control laws given that the position for which you are applying may require access to technology subject to those laws. We will not use the information that you provide for any other purpose. Are you a citizen or legal permanent resident of Cuba, Iran, North Korea, Syria or Ukraine (Crimea region)?",
+  "required": true,
+  "sel": "[data-jobbot=\"16\"]",
+  "id": "question_67250961",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250962",
+  "kind": "text",
+  "label": "[Optional] Preferred Full Name (The name that you would like to be referred to as. Please input your legal name in the first and last name fields above.)",
+  "required": false,
+  "sel": "[data-jobbot=\"17\"]",
+  "id": "question_67250962",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250963",
+  "kind": "combobox",
+  "label": "Have you been employed, or otherwise engaged, by an Asana entity in the past? (Previous independent contractors, select \"Yes.\")",
+  "required": true,
+  "sel": "[data-jobbot=\"18\"]",
+  "id": "question_67250963",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250964",
+  "kind": "combobox",
+  "label": "Do you currently work for or have you ever worked for a U.S. government entity, either as a contractor or employee?",
+  "required": true,
+  "sel": "[data-jobbot=\"19\"]",
+  "id": "question_67250964",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250965",
+  "kind": "text",
+  "label": "If you answered “Yes,” please list the U.S. government entity you worked for. If not applicable, type 'N/A.'",
+  "required": true,
+  "sel": "[data-jobbot=\"20\"]",
+  "id": "question_67250965",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_67250966",
+  "kind": "text",
+  "label": "Personal Website",
+  "required": false,
+  "sel": "[data-jobbot=\"21\"]",
+  "id": "question_67250966",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "question_68658958",
+  "kind": "combobox",
+  "label": "By agreeing here: (1) I certify that the information I provided to Asana in connection with my application for employment is accurate and truthful; and (2) I acknowledge and agree that I have carefully read the mutual Applicant Arbitration Agreement set out below and agree to be bound by it",
+  "required": true,
+  "sel": "[data-jobbot=\"22\"]",
+  "id": "question_68658958",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "52921",
+  "kind": "combobox",
+  "label": "Gender Identity Options",
+  "required": true,
+  "sel": "[data-jobbot=\"23\"]",
+  "id": "52921",
+  "name": "",
+  "path": "",
+  "options": []
+ },
+ {
+  "key": "gdpr_demographic_data_consent_given",
+  "kind": "checkbox",
+  "label": "By checking this box, I consent to Asana collecting, storing, and processing my responses to the demographic data surveys above.",
+  "required": true,
+  "sel": "[data-jobbot=\"24\"]",
+  "id": "",
+  "name": "gdpr_demographic_data_consent_given",
+  "path": "",
+  "options": [
+   {
+    "label": "By checking this box, I consent to Asana collecting, storing, and processing my responses to the demographic data surveys above.*",
+    "sel": "[data-jobbot=\"24\"]"
+   }
+  ]
+ }
+]

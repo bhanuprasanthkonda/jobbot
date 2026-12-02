@@ -1,0 +1,46 @@
+# Example profile: a mid/senior software engineer. Copy this folder to profiles/<you>/ (or run
+# `jobbot profile init <you>`) and edit. Same shape for every profile; config/criteria.yaml is
+# the shared default (a supply-chain example).
+functions: [backend, full_stack, data_engineering, cloud_platform]
+titles:
+  - Software Engineer
+  - Senior Software Engineer
+  - Backend Engineer
+  - Full Stack Engineer
+  - Data Engineer
+  - Platform Engineer
+  - Python Developer
+seniority:
+  min: 3      # years of experience a posting may ask for
+  max: 10
+location:
+  us_anywhere: true
+  metros: []          # cities you'd commute to, e.g. [Austin, Round Rock]
+  remote: any         # any | remote_only | onsite_only
+  home_base: ""       # "City, ST": on-site postings in that state get the ⭐ near-home flag
+salary_floor: 120000  # hard filter on the posting's own listed salary (base)
+# pay-first ranking target (yearly total comp). Ranking/filter view only, never drops a posting.
+tc_floor: 200000
+keep_if_salary_unknown: true
+max_age_days: 60
+exclude:
+  industries: []
+  companies: []
+  contract: 12        # drop contracts shorter than this many months
+  clearance: true     # drop roles that need a security clearance
+  no_sponsorship: true  # drop "no visa sponsorship" postings (set false if you don't need it)
+  other: []
+systems:              # what you've used and for how long: scoring weighs postings against it
+  - {name: Python, years: 5}
+  - {name: FastAPI, years: 2}
+  - {name: PostgreSQL, years: 4}
+  - {name: React, years: 2}
+  - {name: AWS, years: 3}
+  - {name: Docker, years: 3}
+queries:
+  - senior software engineer python
+  - backend engineer python
+  - full stack engineer python
+  - software engineer fastapi
+  - data engineer
+  - platform engineer aws

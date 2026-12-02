@@ -1,0 +1,13 @@
+From: Acme <no-reply@us.greenhouse-mail.io>
+To: bot@example.com
+Subject: An update on your Acme application
+Date: Fri, 09 Oct 2026 10:00:00 +0000
+Message-ID: <ambiguous-acme-1@mail.greenhouse.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Ada,
+
+There is a new update on your application. Please sign in to your candidate portal to read it.
+
+(Fake fixture, not a real message.)

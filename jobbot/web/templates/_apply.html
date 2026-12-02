@@ -1,0 +1,99 @@
+{# P3a apply-with-bot slot on a card. Expects p (p.app: status/error/supported/shot), profile_name,
+   bot_email, imap_user, optional apply_error. Polls itself every 3s only while the bot is working. #}
+{% set a = p.app %}
+{% set base = '/p/' ~ profile_name ~ '/postings/' ~ p.id ~ '/apply' %}
+{% set shot_url = '/p/' ~ profile_name ~ '/receipts/' ~ p.id ~ '/' %}
+<div class="apply-slot" id="apply-{{ p.id }}" aria-live="polite"
+  {% if a.status in ('approved', 'filling', 'confirmed', 'submitting') or a.pending %}hx-get="/p/{{ profile_name }}/apply-status/{{ p.id }}" hx-trigger="every 3s" hx-swap="outerHTML"{% endif %}>
+  {% if a.status == 'approved' %}
+    <span class="badge badge-info">Queued for the bot…</span>
+    <button type="button" class="btn-ghost" hx-post="{{ base }}/cancel" hx-target="#apply-{{ p.id }}" hx-swap="outerHTML">Cancel</button>
+  {% elif a.status == 'filling' %}
+    <span class="badge badge-info">Filling…</span>
+    <button type="button" class="btn-ghost" hx-post="{{ base }}/cancel" hx-target="#apply-{{ p.id }}" hx-swap="outerHTML">Cancel</button>
+  {% elif a.status == 'awaiting_final_confirm' %}
+    <span class="badge badge-warning">Ready</span>
+    <a class="small" href="{{ shot_url }}pre_submit.png" target="_blank" rel="noopener">filled form screenshot</a>
+    {% if a.pending %}<span class="muted small">writing your edits into the form…</span>{% endif %}
+    <span class="end">
+      <button type="button" class="btn-ghost" hx-post="{{ base }}/cancel" hx-target="#apply-{{ p.id }}" hx-swap="outerHTML">Cancel</button>
+      <button type="button" class="btn-primary" hx-post="{{ base }}/confirm" hx-target="#apply-{{ p.id }}" hx-swap="outerHTML"{% if a.pending %} disabled{% endif %}>Confirm submit</button>
+    </span>
+    {% if a.error %}<p class="apply-note error small" role="alert">{{ a.error }}</p>{% endif %}
+    <p class="apply-note small muted">The bot's window marks what's left in amber. It works on one application at a time:
+      other approved jobs wait until you confirm, submit this one yourself in that window, or close its tab.</p>
+    {% if a.human %}
+    <div class="apply-note small warn"><b>You must answer these yourself in the bot's browser window:</b>
+      <ul>{% for h in a.human %}<li>{{ h }}</li>{% endfor %}</ul>
+      The bot never accepts terms for you; Confirm submit re-checks them and won't submit while one is unanswered.</div>
+    {% endif %}
+    {% if a.drafts %}
+    <form class="drafts" hx-post="{{ base }}/answers" hx-target="#apply-{{ p.id }}" hx-swap="outerHTML">
+      <p class="small muted">The bot drafted {{ 'this answer' if a.drafts|length == 1 else 'these answers' }} from your resume and profile only and
+        typed {{ 'it' if a.drafts|length == 1 else 'them' }} into the form. Check, add specifics, then Save edits — the bot writes them into the open tab before you confirm.</p>
+      {% for d in a.drafts %}
+      <label class="small">{{ d.question }}
+        <textarea name="final_{{ loop.index0 }}" rows="5">{{ d.final }}</textarea></label>
+      {% endfor %}
+      <span class="row-btns"><button type="submit">Save edits</button></span>
+    </form>
+    {% endif %}
+  {% elif a.status in ('confirmed', 'submitting') %}
+    <span class="badge badge-info">Submitting…</span>
+  {% elif a.status == 'submitted' %}
+    <span class="badge badge-success">Submitted ✓</span>
+    {% if a.error %}<span class="muted small">{{ a.error }}</span>{% endif %}
+    {% if a.shot %}<a class="small" href="{{ shot_url }}{{ a.shot }}" target="_blank" rel="noopener">receipt</a>{% endif %}
+  {% else %}
+    {% if a.status == 'needs_human' %}<span class="badge badge-warning apply-msg" title="{{ a.error }}">Needs you: {{ a.error }}</span>
+    {% elif a.status == 'failed' %}<span class="badge badge-danger apply-msg" title="{{ a.error }}">Failed: {{ a.error }}</span>
+    {% elif a.status == 'cancelled' %}<span class="muted small">Bot cancelled</span>{% endif %}
+    {% if a.shot %}<a class="small" href="{{ shot_url }}{{ a.shot }}" target="_blank" rel="noopener">screenshot</a>{% endif %}
+    {% if a.status == 'needs_human' and a.help %}
+    <div class="apply-note small warn"><b>In the bot's browser window (marked in amber):</b>
+      <ul>{% for h in a.help %}<li>{{ h.label }}{% if h.why %} — {{ h.why }}{% endif %}</li>{% endfor %}</ul>
+      Finish there and submit yourself — the bot notices and records it — or Retry with bot.</div>
+    {% endif %}
+    {% if a.supported %}
+    <span class="end">
+      <button type="button" popovertarget="applybot-{{ p.id }}" title="{{ 'Generic form engine, no site-specific support: always stops for your review' if a.experimental else 'Apply with bot' }} (b)">
+        {%- if a.status %}Retry with bot{% elif a.experimental %}Try with bot (experimental){% else %}Apply with bot{% endif -%}
+      </button>
+    </span>
+    <form id="applybot-{{ p.id }}" class="pop-applied pop-apply" popover aria-labelledby="applybot-t-{{ p.id }}"
+          hx-post="{{ base }}" hx-target="#apply-{{ p.id }}" hx-swap="outerHTML">
+      <b id="applybot-t-{{ p.id }}">Enter an email that should be used for the application</b>
+      {% if bot_email %}
+      <input type="email" name="email" value="{{ bot_email }}" required aria-label="Application email" data-imap="{{ (imap_user or '')|lower }}"
+             oninput="this.form.querySelector('.imap-warn').hidden = !!this.dataset.imap && this.value.trim().toLowerCase() === this.dataset.imap">
+      <p class="imap-warn small warn"{% if imap_user and bot_email|lower == imap_user|lower %} hidden{% endif %}>
+        {% if imap_user %}The bot can only read codes sent to {{ imap_user }}; codes for this address you'll enter by hand
+        {% else %}No bot inbox set up — any emailed code you'll enter by hand{% endif %}</p>
+      {% else %}
+      <p class="error small">No bot email set up — add one in <a href="/p/{{ profile_name }}/settings#bot-email">Settings</a></p>
+      {% endif %}
+      <span class="row-btns">
+        <button type="button" popovertarget="applybot-{{ p.id }}" popovertargetaction="hide">Cancel</button>
+        <button type="submit" class="btn-primary"{% if not bot_email %} disabled{% endif %}>Start</button>
+      </span>
+    </form>
+    {% else %}
+    <span class="muted small" title="Workday, LinkedIn/Indeed-only, or no apply link">Bot can't apply here yet</span>
+    {% endif %}
+  {% endif %}
+  {% if a.fields and a.status in ('awaiting_final_confirm', 'needs_human', 'failed') %}
+  <details class="apply-fields"{% if a.status != 'failed' %} open{% endif %}>
+    <summary class="small">What's in the form now ({{ a.fields|length }} field{{ '' if a.fields|length == 1 else 's' }})</summary>
+    <table class="small">
+      <thead><tr><th scope="col">Field</th><th scope="col">Value now</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+      {% for f in a.fields %}
+        <tr{% if f.flag %} class="flag"{% endif %}><td>{{ f.label }}{% if f.required %} <span class="muted">*</span>{% endif %}</td>
+          <td>{{ f.value or '—' }}</td><td>{{ f.source }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endif %}
+  {% if apply_error %}<p class="error small" role="alert">{{ apply_error }}</p>{% endif %}
+</div>

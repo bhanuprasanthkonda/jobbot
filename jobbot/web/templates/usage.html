@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %} · Usage{% endblock %}
+{% block content %}
+<h1>Usage</h1>
+
+<h2>Runs (funnel + timing)</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Started</th><th>Discovered</th><th>Filtered</th><th>Rejected</th><th>Scored</th>
+    <th>Queued</th><th>New today</th><th>Discover</th><th>Score</th><th>Digest</th></tr>
+  {% for r in runs %}
+  <tr>
+    <td>{{ r.started_at }}</td><td>{{ r.discovered }}</td><td>{{ r.filtered }}</td>
+    <td>{{ r.rejected }}</td><td>{{ r.scored }}</td><td>{{ r.queued }}</td><td>{{ r.new_today }}</td>
+    <td>{{ (r.discover_ms / 1000)|round(1) if r.discover_ms is not none else '–' }}s</td>
+    <td>{{ (r.score_ms / 1000)|round(1) if r.score_ms is not none else '–' }}s</td>
+    <td>{{ (r.digest_ms / 1000)|round(1) if r.digest_ms is not none else '–' }}s</td>
+  </tr>
+  {% else %}<tr><td colspan="10" class="empty">No <code>jobbot run</code> invocations logged yet.</td></tr>{% endfor %}
+</table>
+</div>
+
+<h2>Tokens / cost per task &amp; model</h2>
+<p class="muted small">Target: $0/day in local_only mode.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Date</th><th>Model</th><th>Task</th><th>Calls</th><th>Tokens in</th><th>Tokens out</th><th>Est. cost</th></tr>
+  {% for u in usage %}
+  <tr>
+    <td>{{ u.date }}</td><td>{{ u.model }}</td><td>{{ u.task }}</td><td>{{ u.n }}</td>
+    <td>{{ u.tin }}</td><td>{{ u.tout }}</td><td>${{ '%.4f'|format(u.cost) }}</td>
+  </tr>
+  {% else %}<tr><td colspan="7" class="empty">No model calls logged.</td></tr>{% endfor %}
+</table>
+</div>
+<p><b>Today's total: ${{ '%.4f'|format(spend_today) }}</b></p>
+{% endblock %}

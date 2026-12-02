@@ -1,0 +1,51 @@
+# Shared default. Profiles may override with their own criteria.yaml (same shape, any
+# future profile). This default is a supply-chain template; each profile overrides it with
+# its own profiles/<name>/criteria.yaml.
+# seed_soc_prefixes: SOC code prefixes `jobbot companies build --source h1b` keeps (default
+# software; this file is a supply-chain example).
+seed_soc_prefixes: ["15-1", "15-2051"]
+functions: [planning, procurement, logistics]
+titles:
+  - Supply Chain Planner
+  - Demand Planner
+  - Supply Planner
+  - Procurement Manager
+  - Sourcing Manager
+  - Strategic Sourcing Manager
+  - Category Manager
+  - Logistics Manager
+  - Operations Manager Supply Chain
+  - Distribution Center Manager
+seniority:
+  min: 2
+  max: 12
+location:
+  us_anywhere: true
+  metros: []
+  remote: any
+  home_base: ""
+salary_floor: 120000
+keep_if_salary_unknown: true
+max_age_days: 60
+exclude:
+  industries: []
+  companies: []
+  contract: 12
+  clearance: true
+  no_sponsorship: true
+  other: []
+systems: []
+queries:
+  - supply chain planner
+  - demand planner
+  - supply planner
+  - S&OP
+  - IBP
+  - procurement manager
+  - sourcing manager
+  - strategic sourcing
+  - category manager
+  - logistics manager
+  - operations manager supply chain
+  - transportation manager
+  - distribution center manager

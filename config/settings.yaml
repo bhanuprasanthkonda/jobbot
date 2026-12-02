@@ -1,0 +1,10 @@
+# Bootstrap only: where the vault is, plus machine/network bits. Every preference lives in
+# <vault>/Config/settings.yaml (seeded from config/defaults/settings.yaml on first run) and is
+# layered over this file - see `jobbot config show`.
+vault_path: "vault"   # relative = inside this repo (the bundled vault); or e.g. "~/Documents/MyVault"
+port: 8787
+# S6 dashboard sharing (Tailscale). Off by default: `jobbot serve` stays 127.0.0.1, no auth.
+share: false
+# scrypt hash of the shared dashboard password, required when share/--share is on. Generate with:
+#   uv run python -c "from jobbot.web.auth import hash_password; print(hash_password('...'))"
+dashboard_password: null

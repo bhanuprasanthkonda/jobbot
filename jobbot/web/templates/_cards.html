@@ -1,0 +1,13 @@
+{# shared split view: card list on the left, selected posting's detail on the right.
+   Expects `postings`, `empty_text`. Clicking / j-k selecting a card loads /job/<id> into #detail. #}
+<div class="split">
+  <div class="list">
+    <div id="cards">
+      {% for p in postings %}{% include "_card.html" %}{% endfor %}
+    </div>
+    <p id="empty" class="empty"{% if postings %} hidden{% endif %}>{{ empty_text }}</p>
+  </div>
+  <aside id="detail" class="detail" aria-live="polite">
+    <p class="empty">Click a posting (or press <kbd>j</kbd>) to read it here.</p>
+  </aside>
+</div>

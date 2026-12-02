@@ -1,0 +1,10 @@
+<div id="sources">
+  {% for name, on in sources.items() %}
+  <label class="source-toggle" style="display:inline-flex;align-items:center;gap:.35rem;margin:.2rem .8rem .2rem 0">
+    <input type="checkbox" {{ 'checked' if on }} {{ 'disabled' if name in overridden }}
+           hx-post="/p/{{ profile_name }}/settings/sources/{{ name }}/toggle" hx-target="#sources" hx-swap="outerHTML">
+    {{ name }}{% if name in browser_sources %} <span class="muted">(browser)</span>{% endif %}
+    {% if name in overridden %}<span class="muted" title="set in criteria.yaml">(profile override)</span>{% endif %}
+  </label>
+  {% endfor %}
+</div>
