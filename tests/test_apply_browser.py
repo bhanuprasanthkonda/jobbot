@@ -336,3 +336,20 @@ def test_needs_human_tab_is_watched_for_a_human_submit(browser, worker_rig):
     driver.watch(page, c)
     assert apply.get(conn, pid)["status"] == "submitted" and reviews.state_for(conn, pid).applied
     page.close()
+
+
+def test_phone_survives_consent_radios_that_share_its_name(browser, tmp_path: Path):
+    """Ashby (Ramp, recorded 2026-12-02): the SMS/WhatsApp consent radios reuse the Phone
+    input's name, so both fields got one key and the card read the phone back through the
+    radios: "" and flagged as missing."""
+    page = _page(browser, "ashby_ramp")
+    fields = driver.extract_fields(page, HANDLERS["ashby"].SUBMIT, {})
+    assert len({f.key for f in fields}) == len(fields)
+    a, s = _answers("Ramp")
+    actions, _, _ = forms.plan(fields, a, s, HANDLERS["ashby"].STANDARD)
+    for act in actions:
+        if act.op != "upload":
+            driver.execute(page, act, tmp_path / "r.pdf")
+    rows = driver.review_fields(page, fields, {act.field.key: act for act in actions}, [], [], "")
+    assert next(r for r in rows if r["label"] == "Phone" and r["source"] == "profile")["value"] == a["phone"]
+    page.close()

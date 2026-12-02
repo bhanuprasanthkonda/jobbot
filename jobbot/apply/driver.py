@@ -126,6 +126,7 @@ def extract_fields(page, submit_sel: str, static_options: dict[str, list[str]]) 
     """Every frame's form controls (a careers page may embed the ATS form in an iframe).
     Field.frame indexes page.frames; keys from child frames are prefixed to stay unique."""
     fields: list[forms.Field] = []
+    seen: set[str] = set()
     for i, fr in enumerate(page.frames):
         try:
             raw = fr.evaluate(EXTRACT_JS, submit_sel)
@@ -137,6 +138,10 @@ def extract_fields(page, submit_sel: str, static_options: dict[str, list[str]]) 
                 f.options = static_options[f.key]
             f.frame = i
             f.key = f"{i}:{f.key}" if i else f.key
+            base, n = f.key, 2
+            while f.key in seen:  # Ashby: the SMS-consent radios reuse the Phone input's name
+                f.key, n = f"{base}#{n}", n + 1
+            seen.add(f.key)
             fields.append(f)
     return fields
 
