@@ -42,7 +42,7 @@ def get_resume_summary(
 ) -> ResumeSummary:
     """Reads the profile's base_resume.md (fallback: vault Templates/Base resume.md),
     summarises it once via the router, and caches the result in the profile keyed by the
-    file's hash. Returns the cached summary unchanged if the resume hasn't changed since."""
+    file's hash and the prompt version. Returns the cached summary while neither changed."""
     own = profile.dir / "base_resume.md"
     resume_path = own if own.exists() else vault_path / "Templates" / "Base resume.md"
     text = resume_path.read_text()
@@ -51,7 +51,8 @@ def get_resume_summary(
 
     if not force and cache_path.exists():
         cached = json.loads(cache_path.read_text())
-        if cached.get("hash") == file_hash:
+        version = router.prompts.get("summarise_resume").version
+        if cached.get("hash") == file_hash and cached.get("prompt_version") == version:
             return ResumeSummary.model_validate(cached["summary"])
 
     result = router.run(task="summarise_resume", payload={"base_resume": text}, schema=ResumeSummary)
@@ -74,6 +75,7 @@ def _demo() -> None:
     """ponytail self-check: cache hits on an unchanged hash, misses on a changed one."""
     import tempfile
     from dataclasses import dataclass
+    from types import SimpleNamespace
 
     @dataclass
     class _FakeResult:
@@ -82,6 +84,8 @@ def _demo() -> None:
         prompt_version: int = 1
 
     class _FakeRouter:
+        prompts = SimpleNamespace(get=lambda task: SimpleNamespace(version=1))
+
         def __init__(self):
             self.calls = 0
 

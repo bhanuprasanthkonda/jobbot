@@ -1,5 +1,5 @@
 ---
-version: 1
+version: 2
 tier: [sonnet]
 schema: ResumeSummary
 runs: once, cached until Base resume version changes
@@ -17,12 +17,12 @@ Rules:
 
 Output schema:
 {
-  "headline": "one line: current/most recent title + years in supply chain",
-  "functions": ["planning" | "procurement" | "logistics" | ...],   // only those with real experience
-  "years_total": number,
-  "years_by_function": {"planning": n, "procurement": n, "logistics": n},
+  "headline": "one line: current/most recent title + total years of professional experience",
+  "functions": ["backend" | "full_stack" | "data" | "planning" | ...],   // short job-function names, only those with real experience
+  "years_total": number,      // sum of the dated roles, overlaps counted once
+  "years_by_function": {"<function>": n, ...},
   "industries": [...],
-  "systems": [...],           // ERP/planning/analytics tools actually named
+  "systems": [...],           // languages, frameworks, platforms and tools actually named
   "top_achievements": [3–5 short lines, each with the metric if the resume has one],
   "seniority": "ic" | "senior_ic" | "manager" | "senior_manager" | "director",
   "education": "...",

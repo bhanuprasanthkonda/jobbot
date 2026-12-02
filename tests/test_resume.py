@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -20,7 +21,8 @@ class _FakeResult:
 
 
 class _FakeRouter:
-    def __init__(self, summaries: list[ResumeSummary]):
+    def __init__(self, summaries: list[ResumeSummary], version: int = 1):
+        self.prompts = SimpleNamespace(get=lambda task: SimpleNamespace(version=version))
         self.summaries = list(summaries)
         self.calls: list[dict] = []
 
@@ -105,3 +107,10 @@ def test_get_resume_summary_prefers_profile_local_copy(profile, vault):
 
     assert result == summary
     assert "Supply chain analyst" in router.calls[0]["payload"]["base_resume"]
+
+
+def test_get_resume_summary_reruns_when_prompt_version_changes(profile, vault):
+    get_resume_summary(profile, _FakeRouter([ResumeSummary(headline="old")]), vault)
+    router = _FakeRouter([ResumeSummary(headline="new")], version=2)
+    assert get_resume_summary(profile, router, vault).headline == "new"
+    assert len(router.calls) == 1
