@@ -516,3 +516,25 @@ def test_swe_filter_posting_cloud_platform_matches_platform_engineer():
     result = filter_posting(swe_posting(title="Platform Engineer, AWS"), swe_criteria())
     assert result.status == "filtered"
     assert result.function == "cloud_platform"
+
+
+def test_classify_function_ignores_boilerplate_and_partial_words():
+    swe = {
+        "backend": ["software engineer", "sde", "iot", "python developer"],
+        "data": ["data platform", "pyspark"],
+    }
+    blurb = "Samsara builds IoT for physical operations. Read the upsides of joining."
+    assert classify_function("Enterprise Account Executive", blurb, swe) is None  # one boilerplate hit
+    assert classify_function("Insider Sales Rep", "patriot", swe) is None  # 'sde' / 'iot' inside words
+    two = "You will own our data platform, built on PySpark."
+    assert classify_function("Senior Engineer", two, swe) == "data"  # two distinct keywords
+    assert classify_function("SDE II", "", swe) == "backend"
+
+
+def test_parse_salary_ignores_company_metrics():
+    from jobbot.filter import parse_salary
+
+    assert parse_salary("We automate how over $275B in annualized spend flows") is None
+    assert parse_salary("Raised $40M. Pay: $180K - $220K") == (180_000, 220_000, "USD")
+    assert parse_salary("We serve $5B in spend. Salary $150,000") == (150_000, 150_000, "USD")
+    assert parse_salary("$45/hr") == (45 * 2080, 45 * 2080, "USD")

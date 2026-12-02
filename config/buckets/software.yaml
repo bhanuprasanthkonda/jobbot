@@ -1,6 +1,6 @@
 # Function -> title/description keywords, for jobbot.filter.classify_function.
 # Software engineering buckets.
-backend: ["software engineer", "senior software engineer", "backend engineer", "back-end engineer", "back end engineer", "software development engineer", "sde", "python developer", "python engineer", ".net developer", "dotnet developer", "c# developer", "iot", "connected device", "embedded backend", "ml platform", "machine learning platform"]
-full_stack: ["full stack engineer", "full-stack engineer", "fullstack engineer", "software engineer vue", "software engineer angular", "software engineer react", "web application engineer", "fastapi"]
+backend: ["software engineer", "senior software engineer", "backend engineer", "back-end engineer", "back end engineer", "software development engineer", "sde", "python developer", "python engineer", "forward deployed engineer", ".net developer", "dotnet developer", "c# developer", "iot", "connected device", "embedded backend", "ml platform", "machine learning platform"]
+full_stack: ["product engineer", "full stack engineer", "full-stack engineer", "fullstack engineer", "software engineer vue", "software engineer angular", "software engineer react", "web application engineer", "fastapi"]
 data_engineering: ["data engineer", "data platform engineer", "data platform", "pyspark", "databricks", "snowflake", "analytics engineer", "etl engineer", "data pipeline"]
 cloud_platform: ["platform engineer", "cloud engineer", "devops engineer", "site reliability engineer", "infrastructure engineer", "aws engineer", "azure engineer"]

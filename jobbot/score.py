@@ -225,7 +225,11 @@ def run_scoring(
     query = (
         "SELECT p.* FROM postings p WHERE p.status = 'filtered' OR (p.status IN"
         " ('queued', 'below_threshold') AND NOT EXISTS (SELECT 1 FROM scores s"
-        " WHERE s.posting_id = p.id AND s.prompt_version = ?)) ORDER BY p.discovered_at"
+        " WHERE s.posting_id = p.id AND s.prompt_version = ?))"
+        # pay first (listed top of range, unknown last) so `--limit N` spends model calls on
+        # the best-paying postings; then oldest first
+        " ORDER BY COALESCE(p.salary_max, p.salary_min) IS NULL, COALESCE(p.salary_max, p.salary_min) DESC,"
+        " p.discovered_at"
     )
     params: list[object] = [version]
     if limit is not None:

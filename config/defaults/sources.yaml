@@ -61,7 +61,6 @@ companies:
 - {name: "PagerDuty", ats: greenhouse, slug: pagerduty}
 - {name: "Plaid", ats: ashby, slug: plaid}
 - {name: "PostHog", ats: ashby, slug: posthog}
-- {name: "Postman", ats: greenhouse, slug: postman}
 - {name: "Ramp", ats: ashby, slug: ramp}
 - {name: "Reddit", ats: greenhouse, slug: reddit}
 - {name: "Replit", ats: ashby, slug: replit}

@@ -23,6 +23,8 @@ HOURS_PER_YEAR = 2080
 # targets — real matches this big are almost always something else entirely (a project
 # budget: "$150K to $1M+", funding raised, revenue, ...), not compensation.
 PLAUSIBLE_CEILING_USD = 1_000_000
+# a yearly figure under this is not a salary: "$275B in annual spend" parses as $275
+PLAUSIBLE_FLOOR_USD = 10_000
 
 
 def _num(raw: str, suffix: str | None) -> float:
@@ -44,27 +46,34 @@ def parse_salary(text: str) -> tuple[int, int, str] | None:
     """
     if not text:
         return None
-    m = _RANGE_RE.search(text)
-    if m:
-        lo, hi = _num(m.group(1), m.group(2)), _num(m.group(3), m.group(4))
+    # every range, then every single $ amount; the first plausible one wins, so a company
+    # metric earlier in the text ("$275B in spend") doesn't hide the real pay line
+    candidates = [(m, True) for m in _RANGE_RE.finditer(text)] + [
+        (m, False) for m in _SINGLE_RE.finditer(text)
+    ]
+    rejected: list[range] = []  # spans of ranges already judged implausible
+    for m, is_range in candidates:
+        if not is_range and any(m.start() in r for r in rejected):
+            continue  # "$150K" inside a rejected "$150K to $1M" project budget
+        if is_range:
+            lo, hi = _num(m.group(1), m.group(2)), _num(m.group(3), m.group(4))
+            has_dollar = "$" in m.group(0)
+        else:
+            lo = hi = _num(m.group(1), m.group(2))
+            has_dollar = True  # _SINGLE_RE requires a literal $
         span = text[max(0, m.start() - 20) : m.end() + 20]
-        has_dollar = "$" in m.group(0)
-    else:
-        m2 = _SINGLE_RE.search(text)
-        if not m2:
-            return None
-        lo = hi = _num(m2.group(1), m2.group(2))
-        span = text[max(0, m2.start() - 20) : m2.end() + 20]
-        has_dollar = True  # _SINGLE_RE requires a literal $
-    if lo > hi:
-        lo, hi = hi, lo
-    if _HOURLY_RE.search(span):
-        lo, hi = lo * HOURS_PER_YEAR, hi * HOURS_PER_YEAR
-    elif not has_dollar and hi < 1000:
-        return None  # bare digit range, no $ and no hourly cue - too likely a false positive
-    if hi >= PLAUSIBLE_CEILING_USD:
-        return None
-    return int(lo), int(hi), "USD"
+        if lo > hi:
+            lo, hi = hi, lo
+        if _HOURLY_RE.search(span):
+            lo, hi = lo * HOURS_PER_YEAR, hi * HOURS_PER_YEAR
+        elif not has_dollar and hi < 1000:
+            rejected.append(range(m.start(), m.end()))
+            continue  # bare digit range, no $ and no hourly cue - too likely a false positive
+        if PLAUSIBLE_FLOOR_USD <= hi < PLAUSIBLE_CEILING_USD:
+            return int(lo), int(hi), "USD"
+        if is_range:
+            rejected.append(range(m.start(), m.end()))
+    return None
 
 
 # --- age -----------------------------------------------------------------------------------
@@ -150,19 +159,26 @@ def compute_near_home(
 
 
 # --- function / seniority --------------------------------------------------------------------
+def _has_word(keyword: str, text: str) -> bool:
+    """Whole-word/phrase match: "iot" must not hit "patriot", "sde" must not hit "upsides"."""
+    return re.search(rf"(?<!\w){re.escape(keyword.lower())}(?!\w)", text) is not None
+
+
 def classify_function(
     title: str, description: str, functions: dict[str, list[str]], titles: list[str] | None = None
 ) -> str | None:
     """Bucket keywords (from criteria.functions -> config/buckets/*.yaml) win first, title
-    then description. If nothing matches but the title is one of criteria.titles verbatim
-    (a stronger, profile-authored signal), fall back to the first configured bucket."""
+    then description. A description match needs two different keywords of one bucket: a
+    single hit is usually the company's boilerplate ("we build IoT ..." on a sales posting).
+    If nothing matches but the title is one of criteria.titles verbatim (a stronger,
+    profile-authored signal), fall back to the first configured bucket."""
     title_l = title.lower()
     for bucket, keywords in functions.items():
-        if any(kw.lower() in title_l for kw in keywords):
+        if any(_has_word(kw, title_l) for kw in keywords):
             return bucket
     haystack = description[:1500].lower()
     for bucket, keywords in functions.items():
-        if any(kw.lower() in haystack for kw in keywords):
+        if sum(_has_word(kw, haystack) for kw in keywords) >= 2:
             return bucket
     if titles and functions and any(t.lower() in title_l for t in titles):
         return next(iter(functions))
