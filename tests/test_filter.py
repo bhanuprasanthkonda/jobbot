@@ -538,3 +538,4 @@ def test_parse_salary_ignores_company_metrics():
     assert parse_salary("Raised $40M. Pay: $180K - $220K") == (180_000, 220_000, "USD")
     assert parse_salary("We serve $5B in spend. Salary $150,000") == (150_000, 150_000, "USD")
     assert parse_salary("$45/hr") == (45 * 2080, 45 * 2080, "USD")
+    assert parse_salary("Fertility HRA (up to $10,000 per year)") is None  # a benefit, not pay

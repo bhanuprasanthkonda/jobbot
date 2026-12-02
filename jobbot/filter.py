@@ -25,6 +25,11 @@ HOURS_PER_YEAR = 2080
 PLAUSIBLE_CEILING_USD = 1_000_000
 # a yearly figure under this is not a salary: "$275B in annual spend" parses as $275
 PLAUSIBLE_FLOOR_USD = 10_000
+# a lone $ amount next to these words is a benefit, not pay
+_NOT_PAY_RE = re.compile(
+    r"\bhra\b|stipend|reimburs|coverage|lifetime|401\(?k|allowance|per month|/month|/mo\b",
+    re.I,
+)
 
 
 def _num(raw: str, suffix: str | None) -> float:
@@ -59,6 +64,8 @@ def parse_salary(text: str) -> tuple[int, int, str] | None:
             lo, hi = _num(m.group(1), m.group(2)), _num(m.group(3), m.group(4))
             has_dollar = "$" in m.group(0)
         else:
+            if _NOT_PAY_RE.search(text[max(0, m.start() - 40) : m.end() + 25]):
+                continue  # "Fertility HRA (up to $10,000 per year)"
             lo = hi = _num(m.group(1), m.group(2))
             has_dollar = True  # _SINGLE_RE requires a literal $
         span = text[max(0, m.start() - 20) : m.end() + 20]
