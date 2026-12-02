@@ -1,0 +1,31 @@
+# Cloud API keys: a cheap model (OpenRouter) for volume tasks, Anthropic for quality. Needs OPENROUTER_API_KEY + ANTHROPIC_API_KEY in .env.
+mode: cloud
+providers:
+  openrouter:
+    type: openai_compat
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+  anthropic:
+    type: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+models:
+  cheap:   {provider: openrouter, model: google/gemini-2.5-flash-lite, price_in: 0.10, price_out: 0.40, max_tokens: 800}
+  haiku:   {provider: anthropic,  model: claude-haiku-4-5, price_in: 1, price_out: 5, max_tokens: 800}
+  sonnet:  {provider: anthropic,  model: claude-sonnet-5, price_in: 2, price_out: 10, price_cached_in: 0.20, max_tokens: 4000, prompt_cache: true}
+tasks:
+  extract_requirements: [cheap, haiku]
+  score:                [cheap, haiku]
+  classify_function:    [cheap]
+  map_form_field:       [cheap, haiku]   # <= 8 fields per call, ~30 tokens each: fits 800
+  json_repair:          [cheap]
+  is_confirmation_page: [cheap]
+  classify_reply:       [cheap, haiku]   # only when the regex phrase sets can't decide
+  validate_answer:      [haiku]
+  summarise_resume:     [sonnet]
+  tailor_resume:        [sonnet]
+  screening_answers:    [sonnet]
+  cover_letter:         [sonnet]         # only when a form requires one
+  drive_form:           [sonnet]
+  extract_profile:      [cheap, haiku]
+  resume_to_markdown:   [sonnet]
+budgets: {daily_usd_cap: 2.00, warn_usd: 1.00}

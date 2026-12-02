@@ -425,13 +425,23 @@ def resolve_profile(name: str | None, settings: Settings) -> Profile:
 PROFILE_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 
 
-def init_profile(name: str, vault: Path, profiles_dir: Path = PROFILES_DIR) -> Path:
+# `jobbot profile init --models <key>`: which model setup the new profile starts with.
+MODEL_TEMPLATES = {
+    "local": CONFIG_DIR / "models.yaml",  # local OpenAI-compatible server (oMLX/Ollama), $0
+    "cloud": CONFIG_DIR / "models.cloud.yaml",  # API keys: OpenRouter + Anthropic
+    "claude-code": CONFIG_DIR / "models.claude_code.yaml",  # your Claude subscription via `claude -p`
+}
+
+
+def init_profile(name: str, vault: Path, profiles_dir: Path = PROFILES_DIR, models: str = "local") -> Path:
     """Create profiles/<name>/ from the vault Templates and config/ defaults - shared by
     `jobbot profile init` and the dashboard's "New profile" form. Raises ValueError on a bad
     name, FileExistsError if the directory is already there."""
     if not PROFILE_NAME_RE.match(name):
         raise ValueError("profile name: lowercase letters, digits, - or _ (max 32, no leading -/_)")
     dest = profiles_dir / name
+    if models not in MODEL_TEMPLATES:
+        raise ValueError(f"--models must be one of {', '.join(MODEL_TEMPLATES)}")
     if dest.exists():
         raise FileExistsError(f"{dest} already exists")
     dest.mkdir(parents=True)
@@ -441,7 +451,7 @@ def init_profile(name: str, vault: Path, profiles_dir: Path = PROFILES_DIR) -> P
         vault / "Templates" / "Screening answers.md": "screening_answers.md",
         vault / "Templates" / "Base resume.md": "base_resume.md",
         PROFILES_DIR / "example" / "criteria.yaml": "criteria.yaml",  # the software example
-        CONFIG_DIR / "models.yaml": "models.yaml",
+        MODEL_TEMPLATES[models]: "models.yaml",
         REPO / ".env.example": ".env",
     }
     for src, name_ in copies.items():

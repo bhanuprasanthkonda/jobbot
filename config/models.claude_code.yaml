@@ -1,0 +1,26 @@
+# Claude subscription via the Claude Code CLI (`claude -p`): no API keys, no per-token bill
+# (tokens are still logged). Needs `claude` installed and logged in on this machine. Personal
+# use on your own machine and login only. Slower than an API (one CLI process per call).
+mode: cloud
+providers:
+  claude_code:
+    type: claude_code
+models:
+  cheap:   {provider: claude_code, model: haiku, max_tokens: 800}
+  quality: {provider: claude_code, model: sonnet, max_tokens: 4000}
+tasks:
+  extract_requirements: [cheap]
+  score:                [cheap]
+  classify_function:    [cheap]
+  map_form_field:       [cheap, quality]
+  json_repair:          [cheap]
+  is_confirmation_page: [cheap]
+  classify_reply:       [cheap]
+  validate_answer:      [cheap]
+  summarise_resume:     [quality]
+  tailor_resume:        [quality]
+  screening_answers:    [quality]
+  cover_letter:         [quality]
+  drive_form:           [quality]
+  extract_profile:      [cheap, quality]
+  resume_to_markdown:   [quality]

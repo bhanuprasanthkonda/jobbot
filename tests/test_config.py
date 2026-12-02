@@ -104,3 +104,20 @@ def test_profile_init_copies_the_example_criteria_and_local_models(tmp_path):
         ".env",
         "data",
     }
+
+
+@pytest.mark.parametrize("models", ["local", "cloud", "claude-code"])
+def test_profile_init_model_choice(tmp_path, models):
+    from jobbot.config import MODEL_TEMPLATES, REPO, init_profile, load_models_config
+
+    d = init_profile("alex", REPO / "vault", tmp_path, models=models)
+    assert (d / "models.yaml").read_text() == MODEL_TEMPLATES[models].read_text()
+    cfg = load_models_config(d / "models.yaml")
+    assert cfg.mode == ("local_only" if models == "local" else "cloud")
+
+
+def test_profile_init_rejects_unknown_models(tmp_path):
+    from jobbot.config import REPO, init_profile
+
+    with pytest.raises(ValueError):
+        init_profile("alex", REPO / "vault", tmp_path, models="gpt")

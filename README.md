@@ -40,8 +40,17 @@ Requirements: macOS or Linux, Python 3.12, [uv](https://docs.astral.sh/uv/).
 git clone https://github.com/bhanuprasanthkonda/jobbot && cd jobbot
 uv sync
 uv run playwright install chromium
-uv run jobbot profile init alex       # creates profiles/alex/ (gitignored)
+uv run jobbot profile init alex --models local   # or: --models cloud | claude-code
 ```
+
+`--models` picks how scoring and form-filling get a model. You can switch later by editing
+`profiles/alex/models.yaml`:
+
+| `--models` | What it uses | Cost | You need |
+|---|---|---|---|
+| `local` (default) | a model server on your machine: oMLX, Ollama, LM Studio (any OpenAI-compatible URL) | $0 | the server running; set `base_url` (and `OMLX_API_KEY` in `.env` if your server wants one) |
+| `cloud` | Gemini Flash-Lite via OpenRouter for volume, Claude via the Anthropic API for quality | cents per day, capped by `daily_usd_cap` | `OPENROUTER_API_KEY` and `ANTHROPIC_API_KEY` in `.env` |
+| `claude-code` | your Claude subscription through the Claude Code CLI (`claude -p`) | no per-token bill (uses your plan's limits) | `claude` installed and logged in; slower, one CLI call per task |
 
 1. **Fill in your profile.**
    - `profiles/alex/profile.md`: contact details and form answers.
@@ -51,12 +60,15 @@ uv run jobbot profile init alex       # creates profiles/alex/ (gitignored)
    - `profiles/alex/resume.pdf`: the file the bot uploads. You add this one yourself.
    - `profiles/alex/criteria.yaml`: titles, seniority, locations, `salary_floor`,
      `tc_floor`, exclusions and search queries.
-2. **Pick a model mode** in `profiles/alex/models.yaml`. The default is `local_only`: any
-   OpenAI-compatible local server (oMLX, Ollama, LM Studio) at the configured `base_url`,
-   costing $0. `profiles/example/models.yaml` shows a cloud setup. Put the keys your mode
-   needs in `profiles/alex/.env` (see `.env.example`).
-3. **Check:** `uv run jobbot --profile alex doctor`.
-4. **Migrate, search and open the dashboard:**
+2. **Add keys** your model choice needs to `profiles/alex/.env` (nothing for `claude-code`).
+3. **Check:** `uv run jobbot --profile alex doctor`. Fix every `FAIL`; `--` lines are optional.
+4. **Companies.** The bot reads job boards company by company. A starter set of public boards
+   ships in `config/defaults/sources.yaml` (`companies:`), so the first run already finds
+   jobs. To add one: `uv run jobbot companies add "Acme" --website https://acme.com`, then
+   `uv run jobbot companies resolve --source manual`. To build a large list (thousands of companies from
+   levels.fyi, YC and H-1B filings, slow and rate-limited, run it in the background):
+   `uv run jobbot companies build && uv run jobbot companies resolve`.
+5. **Migrate, search and open the dashboard:**
 
 ```bash
 uv run jobbot --profile alex migrate

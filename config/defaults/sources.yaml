@@ -35,3 +35,40 @@ browser_sources:
     min_interval_hours: 3
   indeed:
     min_interval_hours: 3
+# Starter boards: public Greenhouse/Lever/Ashby job boards fetched every run, so a fresh clone
+# finds jobs before `jobbot companies build` / `resolve`. Edit freely; your copy lives in
+# <vault>/Config/sources.yaml.
+companies:
+- {name: "Airbnb", ats: greenhouse, slug: airbnb}
+- {name: "Airtable", ats: greenhouse, slug: airtable}
+- {name: "Asana", ats: greenhouse, slug: asana}
+- {name: "Benchling", ats: ashby, slug: benchling}
+- {name: "Brex", ats: greenhouse, slug: brex}
+- {name: "Checkr", ats: greenhouse, slug: checkr}
+- {name: "Coinbase", ats: greenhouse, slug: coinbase}
+- {name: "Deel", ats: ashby, slug: deel}
+- {name: "Discord", ats: greenhouse, slug: discord}
+- {name: "Dropbox", ats: greenhouse, slug: dropbox}
+- {name: "Figma", ats: greenhouse, slug: figma}
+- {name: "Fivetran", ats: greenhouse, slug: fivetran}
+- {name: "GitLab", ats: greenhouse, slug: gitlab}
+- {name: "Gusto", ats: greenhouse, slug: gusto}
+- {name: "Instacart", ats: greenhouse, slug: instacart}
+- {name: "Lattice", ats: greenhouse, slug: lattice}
+- {name: "Mixpanel", ats: greenhouse, slug: mixpanel}
+- {name: "Modern Treasury", ats: ashby, slug: moderntreasury}
+- {name: "Notion", ats: ashby, slug: notion}
+- {name: "PagerDuty", ats: greenhouse, slug: pagerduty}
+- {name: "Plaid", ats: ashby, slug: plaid}
+- {name: "PostHog", ats: ashby, slug: posthog}
+- {name: "Postman", ats: greenhouse, slug: postman}
+- {name: "Ramp", ats: ashby, slug: ramp}
+- {name: "Reddit", ats: greenhouse, slug: reddit}
+- {name: "Replit", ats: ashby, slug: replit}
+- {name: "Robinhood", ats: greenhouse, slug: robinhood}
+- {name: "Samsara", ats: greenhouse, slug: samsara}
+- {name: "Stripe", ats: greenhouse, slug: stripe}
+- {name: "Supabase", ats: ashby, slug: supabase}
+- {name: "Vanta", ats: ashby, slug: vanta}
+- {name: "Webflow", ats: greenhouse, slug: webflow}
+- {name: "Zapier", ats: ashby, slug: zapier}

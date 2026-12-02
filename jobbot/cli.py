@@ -91,10 +91,20 @@ def migrate(ctx: typer.Context) -> None:
 
 
 @profile_app.command("init")
-def profile_init(ctx: typer.Context, name: str) -> None:
+def profile_init(
+    ctx: typer.Context,
+    name: str,
+    models: Annotated[
+        str,
+        typer.Option(
+            "--models",
+            help="local (oMLX/Ollama, $0) | cloud (API keys) | claude-code (your Claude login)",
+        ),
+    ] = "local",
+) -> None:
     """Create profiles/<name>/ from the vault Templates and config/ defaults."""
     try:
-        dest = init_profile(name, ctx.obj.settings.vault_path)
+        dest = init_profile(name, ctx.obj.settings.vault_path, models=models)
     except (ValueError, FileExistsError) as e:
         raise typer.BadParameter(str(e)) from e
     for f in sorted(p.name for p in dest.iterdir() if p.is_file()):
@@ -774,14 +784,22 @@ def doctor(ctx: typer.Context) -> None:
         except Exception as e:  # noqa: BLE001
             report(False, f"{pname} enable_thinking honoured", f"{type(e).__name__}: {str(e)[:160]}")
 
-    # keys (never print values)
-    has_key = bool(env.get("ANTHROPIC_API_KEY"))
-    report(
-        has_key if cfg.mode != "local_only" else None,
-        "ANTHROPIC_API_KEY",
-        ("present" if has_key else "absent")
-        + ("" if cfg.mode != "local_only" else " (not needed in local_only)"),
-    )
+    # keys for the providers this mode can actually reach (never print values)
+    import shutil
+
+    used = {
+        m.provider for m in cfg.models.values()
+        if m.enabled and (cfg.mode != "local_only" or cfg.providers[m.provider].local)
+    }  # fmt: skip
+    for name in sorted(used):
+        p = cfg.providers[name]
+        if p.type == "claude_code":
+            report(
+                bool(shutil.which("claude")), f"{name}: claude CLI", shutil.which("claude") or "not on PATH"
+            )
+        elif p.api_key_env and not p.local:
+            has_key = bool(env.get(p.api_key_env))
+            report(has_key, p.api_key_env, "present" if has_key else f"absent - add it to {prof.dir}/.env")
 
     # playwright browsers
     browsers = sorted(d.name for d in PLAYWRIGHT_CACHE.glob("chromium*")) if PLAYWRIGHT_CACHE.is_dir() else []
@@ -830,7 +848,12 @@ def doctor(ctx: typer.Context) -> None:
 
     sched = schedule_mod.status()
     sched_ok = sched == "loaded"
-    report(sched_ok, "launchd schedule", sched if sched_ok else f"{sched} — run `jobbot schedule install`")
+    # optional (macOS only): not having it is not a failure
+    report(
+        True if sched_ok else None,
+        "launchd schedule",
+        sched if sched_ok else f"{sched} (optional) — `jobbot schedule install` to run every few hours",
+    )
 
     # db
     conn = db.connect(prof.db_path)
