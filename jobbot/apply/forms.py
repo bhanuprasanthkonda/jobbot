@@ -340,7 +340,9 @@ def is_consent(f: Field) -> bool:
     if f.kind not in CHOICE_KINDS:
         return False
     return bool(
-        CONSENT.search(f.label or f.name) or (f.kind == "checkbox" and CONSENT.search(" ".join(f.options)))
+        CONSENT.search(f.label or f.name)
+        # options too: Ashby's "Yes - I consent to receiving SMS" radios sit under a "Phone" label
+        or (f.kind in ("checkbox", "radio") and CONSENT.search(" ".join(f.options)))
     )
 
 

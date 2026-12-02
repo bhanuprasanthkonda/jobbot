@@ -68,11 +68,16 @@ EXTRACT_JS = r"""
       continue;
     }
     if (type === 'radio' || type === 'checkbox') {
-      const gk = g || el.name;
+      // radios inside another field's container are their own group (Ashby: SMS-consent radios
+      // under Phone), not that field, and not required unless they say so
+      const side = type === 'radio' && g && el.name &&
+        !!g.querySelector('input:not([type=radio]):not([type=checkbox]):not([type=hidden]), select, textarea');
+      const gk = side ? 'name:' + el.name : (g || el.name);
       let f = groups.get(gk);
       if (!f) {
-        f = {key: '', kind: type, label: g ? groupLabel(g) : ownLabel(el), required: reqGroup(g), sel: stamp(g || el),
-             id: '', name: el.name || '', path, options: []};
+        f = {key: '', kind: type, label: g && !side ? groupLabel(g) : (side ? el.name : ownLabel(el)),
+             required: !side && reqGroup(g), sel: stamp(side ? el : (g || el)),
+             id: '', name: el.name || '', path: side ? '' : path, options: []};
         groups.set(gk, f); out.push(f);
       }
       f.options.push({label: txt(el.labels && el.labels[0]) || el.value, sel: stamp(el)});

@@ -352,4 +352,6 @@ def test_phone_survives_consent_radios_that_share_its_name(browser, tmp_path: Pa
             driver.execute(page, act, tmp_path / "r.pdf")
     rows = driver.review_fields(page, fields, {act.field.key: act for act in actions}, [], [], "")
     assert next(r for r in rows if r["label"] == "Phone" and r["source"] == "profile")["value"] == a["phone"]
+    sms = next(f for f in fields if f.name == "smsConsent")
+    assert forms.is_consent(sms) and not sms.required  # optional consent: left for the human
     page.close()
