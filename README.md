@@ -7,8 +7,15 @@ local one by default), and ranks them **pay first, then fit**. When you pick a p
 fills the application on the company's own site and **stops before Submit** until you approve
 it. You can drive it from the web dashboard, the CLI, or Claude Code (`/search`, `/apply`).
 
-> Screenshots: _queue sorted by pay_ · _job page with the application record_ · _apply
-> hand-off waiting for "Confirm submit"_ (placeholders: add `docs/img/*.png`)
+![Queue sorted by pay, with a filled application waiting for Confirm submit](docs/img/queue.png)
+*The queue, sorted by pay. The bot has filled the top posting's form and lists every field
+it set and where the value came from. Nothing is sent until you click **Confirm submit**.*
+
+![Job page with its application record](docs/img/record.png)
+*An applied job's record: when it was submitted, the posting URL, the exact resume version
+sent, and a snapshot of the JD.*
+
+<sub>Screenshots use a demo profile with made-up companies and contact details.</sub>
 
 **Docs:** [Rules](docs/RULES.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Contributing](CONTRIBUTING.md) · [Claude Code rules](CLAUDE.md)
